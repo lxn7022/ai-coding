@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mattpocock/skills 技术报告（v1.3.2）精简版</title>
+<style>
+:root {
+    --bg: #fafaf9;
+    --paper: #ffffff;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e5e4;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --info: #1d4ed8;
+    --info-soft: #eff6ff;
+    --code-bg: #f5f5f4;
+    --user: #6d28d9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+}
+code, pre { font-family: "Cascadia Code", Consolas, Menlo, monospace; }
+code { font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.55;
+    font-size: 13px;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.cover { background: #0f172a; color: #e2e8f0; padding: 56px 24px 48px; }
+.cover-inner { max-width: 1100px; margin: 0 auto; }
+.cover h1 { font-size: 34px; margin: 0 0 8px; }
+.cover .sub { font-size: 18px; color: #94a3b8; margin: 0 0 28px; }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.meta {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.meta .k { font-size: 12px; color: #94a3b8; letter-spacing: 0.08em; }
+.meta .v { font-size: 24px; font-weight: 600; }
+.meta .n { font-size: 12px; color: #cbd5e1; }
+.layout {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 32px;
+    padding: 32px 24px 64px;
+}
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 13px; line-height: 1.5; }
+nav.toc .t { font-weight: 700; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc li { margin: 3px 0; }
+nav.toc li.sub { padding-left: 14px; font-size: 12px; }
+nav.toc a { color: var(--muted); display: block; padding: 1px 8px; border-left: 2px solid transparent; }
+nav.toc a:hover { color: var(--accent); text-decoration: none; }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+main { min-width: 0; }
+main h2 { font-size: 24px; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+main h2:first-of-type { margin-top: 0; }
+main h3 { font-size: 18px; margin: 34px 0 10px; }
+main h4 { font-size: 15px; margin: 22px 0 6px; color: var(--muted); }
+main p { margin: 8px 0; }
+main ul, main ol { padding-left: 24px; }
+main li { margin: 3px 0; }
+blockquote {
+    margin: 12px 0;
+    padding: 8px 16px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+}
+.callout { border-radius: 8px; padding: 12px 16px; margin: 14px 0; border: 1px solid; }
+.callout .h { font-weight: 700; margin-bottom: 4px; }
+.callout.note { background: var(--info-soft); border-color: #bfdbfe; }
+.callout.note .h { color: var(--info); }
+.callout.warn { background: var(--warn-soft); border-color: #fde68a; }
+.callout.warn .h { color: var(--warn); }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--paper); }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: #f5f5f4; font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #fcfcfc; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.tag.u { background: #ede9fe; color: var(--user); }
+.tag.m { background: var(--accent-soft); color: var(--accent); }
+.tag.b { background: var(--warn-soft); color: var(--warn); }
+.tag.f { background: #f1f5f9; color: #475569; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px 14px; margin: 18px 0; }
+.card > h3 { margin-top: 14px; }
+.card .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+.card .path { font-size: 12px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 12px; font-size: 13.5px; margin: 8px 0; }
+.kv dt { color: var(--muted); font-weight: 600; }
+.kv dd { margin: 0; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0; }
+.flow .node {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.flow .node.s { font-weight: 400; font-size: 12px; padding: 4px 10px; color: var(--muted); }
+.flow .arr { color: var(--muted); font-size: 16px; }
+.steps { counter-reset: st; list-style: none; padding-left: 0; }
+.steps > li { position: relative; padding-left: 38px; margin: 8px 0; }
+.steps > li::before {
+    counter-increment: st;
+    content: counter(st);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 24px;
+}
+.small { font-size: 13px; color: var(--muted); }
+footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 48px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 12px 16px; }
+    .cover h1 { font-size: 26px; }
+}
+@media print {
+    nav.toc { display: none; }
+    .layout { display: block; }
+    .card, .callout { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+    <div class="cover-inner">
+        <h1>mattpocock/skills 源码技术报告</h1>
+        <p class="sub">Skills for Real Engineers，基于本地仓库 v1.3.2 的完整源码精读（精简版：原完整版第 3 至 8 章，章节编号已重排为 1 至 6）</p>
+        <div class="meta-grid">
+            <div class="meta"><div class="k">技能总数</div><div class="v">39</div><div class="n">27 个随插件发布，8 个 Beta，4 个冻结</div></div>
+            <div class="meta"><div class="k">用户调用</div><div class="v">24</div><div class="n">仅人类输入名称可触发</div></div>
+            <div class="meta"><div class="k">模型调用</div><div class="v">15</div><div class="n">模型或用户均可触达</div></div>
+            <div class="meta"><div class="k">SKILL.md 总行数</div><div class="v">1,795</div><div class="n">平均每个技能约 46 行</div></div>
+            <div class="meta"><div class="k">运行时依赖</div><div class="v">0</div><div class="n">仅 3 个 devDependencies</div></div>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+<nav class="toc" id="toc"><div class="t">目录</div><ol><li><a href="#s3">1. 核心设计模型</a></li><li class="sub"><a href="#s3-1">1.1 调用轴</a></li><li class="sub"><a href="#s3-2">1.2 上下文经济学</a></li><li class="sub"><a href="#s3-3">1.3 依赖表达</a></li><li class="sub"><a href="#s3-4">1.4 领先词与指针</a></li><li><a href="#s4">2. 技能地图与依赖图</a></li><li><a href="#s5">3. 主流程精读</a></li><li class="sub"><a href="#s5-1">3.1 grilling</a></li><li class="sub"><a href="#s5-2">3.2 to-spec</a></li><li class="sub"><a href="#s5-3">3.3 to-tickets</a></li><li class="sub"><a href="#s5-4">3.4 implement / implement-spec</a></li><li class="sub"><a href="#s5-5">3.5 tdd</a></li><li class="sub"><a href="#s5-6">3.6 code-review 与 pr</a></li><li class="sub"><a href="#s5-7">3.7 retro</a></li><li><a href="#s6">4. 三个入口流程</a></li><li class="sub"><a href="#s6-1">4.1 triage</a></li><li class="sub"><a href="#s6-2">4.2 diagnosing-bugs</a></li><li class="sub"><a href="#s6-3">4.3 wayfinder</a></li><li><a href="#s7">5. 词汇与设计底座</a></li><li><a href="#s8">6. 其余推广技能</a></li></ol></nav>
+
+<main>
+
+<h2 id="s3">1. 核心设计模型</h2>
+
+<h3 id="s3-1">1.1 调用轴：user-invoked 与 model-invoked</h3>
+<p><code>.agents/invocation.md</code> 开宗明义：<em>“Every SKILL.md in this repo is a skill. The one axis that splits them is invocation, who can reach it.”</em></p>
+<div class="table-wrap"><table>
+    <thead><tr><th></th><th>user-invoked</th><th>model-invoked</th></tr></thead>
+    <tbody>
+        <tr><th>谁可触发</th><td>仅人类输入名称</td><td>模型或用户</td></tr>
+        <tr><th>Claude Code 配置</th><td>frontmatter <code>disable-model-invocation: true</code></td><td>省略该字段</td></tr>
+        <tr><th>Codex 配置</th><td><code>agents/openai.yaml</code> 中 <code>policy.allow_implicit_invocation: false</code></td><td>省略 <code>policy</code> 块</td></tr>
+        <tr><th>description 面向</th><td>人类：一行摘要，去掉触发语</td><td>模型：保留 “Use when the user wants…, mentions…”</td></tr>
+        <tr><th>上下文成本</th><td>零（描述不进入模型上下文）</td><td>描述常驻上下文</td></tr>
+        <tr><th>认知成本</th><td>人必须记得它存在（“you are the index”）</td><td>无需记忆，由模型自行发现</td></tr>
+        <tr><th>典型职责</th><td>编排流程的入口（<code>to-spec</code>、<code>implement</code>、<code>triage</code>）</td><td>可复用的纪律（<code>grilling</code>、<code>tdd</code>、<code>code-review</code>）</td></tr>
+        <tr><th>数量</th><td>24</td><td>15</td></tr>
+    </tbody>
+</table></div>
+<p>是否保持 model-invoked 的判定标准是：<em>“could the model usefully reach for this autonomously?”</em>（<em>“Reuse is the reason to extract a skill, not the test.”</em>）。</p>
+<blockquote>A user-invoked skill may invoke model-invoked skills, but it can never reach another user-invoked skill.<br>用户调用技能可以调用模型调用技能，但永远触达不了另一个用户调用技能。</blockquote>
+<p>这条不变量有两个后果。其一，依赖图必然是两层：用户调用的编排层在上，模型调用的纪律层在下。其二，路由器 <code>ask-matt</code> <em>“can only hint, never fire them”</em>：它只能给人看，不能替人触发。CHANGELOG 显示这条规则在 1.3.0（#880）才被系统性地执行，当时修复了 6 处违规。</p>
+
+<h3 id="s3-2">1.2 上下文经济学</h3>
+<p>这是理解全部技能取舍的钥匙，主要写在 <code>ask-matt</code> 及其 <code>PHASE-BOUNDARIES.md</code> 中。</p>
+<h4>smart zone</h4>
+<p><em>“The window (~150k tokens on state-of-the-art models) within which the model still reasons sharply.”</em>（CHANGELOG 记录该数字在 1.2.0 从约 120k 调整为约 150k。）接近这个上限就不要硬撑，应在最近的阶段边界 <code>/compact</code>。因此主流程的约束是：步骤 1 到 3（拷问、规格、工单）保持在<strong>同一个不间断的上下文窗口</strong>里，而每个 <code>/implement</code> 都从全新上下文开始，只依赖工单。</p>
+<h4>一手资料与二手资料</h4>
+<div class="table-wrap"><table>
+    <thead><tr><th>来源</th><th>信息量</th><th>噪声</th><th>可腾挪空间</th></tr></thead>
+    <tbody>
+        <tr><td>一手（Continue，留在原会话）</td><td>完整</td><td>多</td><td>少</td></tr>
+        <tr><td>二手（<code>/compact</code>、<code>/handoff</code>）</td><td>有损</td><td>少</td><td>多</td></tr>
+    </tbody>
+</table></div>
+<p>除了 Continue 以外的每个动作，都把一手资料变成二手资料。<code>/clear</code> 错删相关上下文的代价是单向的：<em>“you lose the why behind what you built, and no amount of reading the diff back gets it returned.”</em></p>
+<h4>阶段边界的五选项决策树</h4>
+<p>“阶段”是会话内的一块工作（拷问、实现、QA），“阶段边界”是它们之间的间隙，也是唯一可以做这个决策的地方。按顺序问，第一个“是”即生效：</p>
+<ol class="steps">
+    <li><strong>能否在当前会话继续？</strong>下一阶段需要本阶段作为一手资料，或 smart zone 还够用。Continue <em>“costs nothing and loses nothing”</em>，所以先排除它。拷问到实现是标准的“是”。</li>
+    <li><strong>上下文与后续无关？</strong>全部可丢弃则 <code>/clear</code>，最便宜的动作，且旧会话仍可恢复。</li>
+    <li><strong>需要交接？</strong><code>/handoff</code> 的适用面很窄：换 harness、换目录或仓库、交给同事、在阶段中途分叉出子任务。它买到的只是<strong>可移植性</strong>。</li>
+    <li><strong>任务能否无人值守完成？</strong>范围足够紧则交给子代理，本会话不动。自动评审是标准场景。</li>
+    <li><strong>其余情况，<code>/compact</code>。</strong>这是<strong>默认项，而不是第一选择</strong>，所以要带一句指令（<code>/compact we're going to QA this area</code>）让摘要保住下一阶段需要的东西。</li>
+</ol>
+
+<h3 id="s3-3">1.3 依赖表达：点名工具，而不是在正文里提一嘴</h3>
+<p><code>invocation.md</code> 规定技能间依赖必须写成对 Skill 工具的显式指令，而非斜杠命令或跨目录链接：</p>
+<ul>
+    <li>写 <code>Call the Skill tool with "grilling"</code>。理由：<em>“Naming the tool is what gets it fired”</em>，多数 harness 把技能调用暴露为工具，点名工具的命中率高于在散文里放一个 <code>/name</code>。</li>
+    <li>去掉前导斜杠以保持 harness 中立。</li>
+    <li>Skill 工具一次只接一个技能，需要两个就写两次：<code>Call the Skill tool twice, for "grilling" and "domain-modeling"</code>。</li>
+    <li>前置条件若是用户调用技能，只能写给人的指令：<em>“tell the user to run /setup-matt-pocock-skills”</em>。</li>
+    <li>共享参考资料住在拥有它的技能里，别的技能通过调用该技能来取用，而不是跨目录链接文件。</li>
+    <li>被动读取 <code>GLOSSARY.md</code> 只是“一行散文指针”，不算调用 <code>domain-modeling</code>。</li>
+</ul>
+<h4>硬依赖与软依赖（ADR-0001）</h4>
+<div class="table-wrap"><table>
+    <thead><tr><th>类型</th><th>技能</th><th>写法</th><th>缺失配置时</th></tr></thead>
+    <tbody>
+        <tr><td>硬依赖</td><td><code>to-tickets</code>、<code>to-spec</code>、<code>triage</code></td><td>显式提示“运行 <code>/setup-matt-pocock-skills</code>”</td><td><em>“output is wrong, not just fuzzy”</em></td></tr>
+        <tr><td>软依赖</td><td><code>diagnosing-bugs</code>、<code>tdd</code>、<code>improve-codebase-architecture</code></td><td>只用散文提到“项目词汇表”“相关 ADR”</td><td>技能仍可用，结果不够锐利</td></tr>
+    </tbody>
+</table></div>
+<p class="small">注：<code>wayfinder</code>、<code>implement-spec</code>、<code>code-review</code> 的正文也带有相同的 setup 提示句，但 ADR-0001 的硬依赖列表未同步更新。这是文档滞后，不是行为问题。</p>
+
+<h3 id="s3-4">1.4 领先词、指针与“索引而非存储”</h3>
+<p><code>writing-for-agents</code> 定义了<strong>领先词</strong>（leading word）：<em>“A compact concept already living in the model's pretraining that the agent thinks with while running the document”</em>。反复以词元形式出现，就能用最少的 token 锚定一大片行为。例如 <code>diagnosing-bugs</code> 把 “fast, deterministic, low-overhead” 换成 <em>tight</em>，把 “a loop you believe in” 换成 <em>red</em>，把模糊的门槛变成可二值观测的状态。</p>
+<div class="table-wrap"><table>
+    <thead><tr><th>技能</th><th>领先词</th></tr></thead>
+    <tbody>
+        <tr><td><code>grilling</code></td><td>design tree、frontier、round、facts vs. decisions</td></tr>
+        <tr><td><code>diagnosing-bugs</code></td><td>tight、red-capable、feedback loop</td></tr>
+        <tr><td><code>wayfinder</code></td><td>fog of war、frontier、the map、destination</td></tr>
+        <tr><td><code>to-tickets</code>、<code>implement-spec</code></td><td>tracer bullet、frontier、integration branch</td></tr>
+        <tr><td><code>codebase-design</code></td><td>deep、seam、leverage、locality、deletion test</td></tr>
+        <tr><td><code>writing-for-agents</code></td><td>context load、cognitive load、cache、sediment、no-op</td></tr>
+        <tr><td><code>prototype</code></td><td>primary source、throwaway</td></tr>
+    </tbody>
+</table></div>
+<p>与之配套的是三个反复出现的结构性原则：</p>
+<ul>
+    <li><strong>Context pointer</strong>：留在上下文里的一条引用，指向上下文外的材料，并编码了取用它的条件。指针的<strong>措辞</strong>而非目标决定它何时被触发。</li>
+    <li><strong>索引而非存储</strong>：<code>wayfinder</code> 的 map <em>“lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket”</em>。</li>
+    <li><strong>耐久胜于精确</strong>：agent 简报和工单不引用文件路径、行号、代码片段，因为它们很快过期。唯一例外是原型产出的、比散文表达得更精确的片段（状态机、reducer、schema、类型形状）。</li>
+</ul>
+
+<h2 id="s4">2. 技能地图与依赖图</h2>
+
+<p><code>ask-matt</code> 是路由器，把 27 个推广技能组织成“一条主流程 + 两个入口匝道 + 代码库健康 + 词汇底座 + 独立技能”。它开头就要求：<em>“Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md”</em>。</p>
+
+<h3>2.1 主流程：想法到发布</h3>
+<div class="flow">
+    <span class="node">/grill-with-docs</span><span class="arr">→</span>
+    <span class="node s">需要可运行的答案？</span><span class="arr">→</span>
+    <span class="node s">/handoff → /prototype → /handoff</span><span class="arr">→</span>
+    <span class="node s">多会话构建？</span><span class="arr">→</span>
+    <span class="node">/to-spec</span><span class="arr">→</span>
+    <span class="node">/to-tickets</span><span class="arr">→</span>
+    <span class="node">/implement 或 /implement-spec</span><span class="arr">→</span>
+    <span class="node">/retro</span>
+</div>
+<p class="small">实现阶段由 <code>tdd</code>（逐片红绿）驱动，以 <code>code-review</code>（标准轴 + 规格轴）收尾；提 PR 时由 <code>pr</code> 塑造正文。单会话能完成的小功能跳过 <code>to-spec</code> 和 <code>to-tickets</code>，直接在当前上下文 <code>/implement</code>。</p>
+
+<h3>2.2 两个入口匝道与两类底座</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>类别</th><th>技能</th><th>汇入主流程的位置</th></tr></thead>
+    <tbody>
+        <tr><td rowspan="2">入口匝道</td><td><code>triage</code>：bug 和请求堆积时</td><td>产出代理就绪的 issue，由 <code>implement</code> 领取。只用于<strong>不是你创建的</strong> issue</td></tr>
+        <tr><td><code>wayfinder</code>：大到一次会话装不下的模糊工作</td><td>地图清晰后在 <code>to-spec</code> 汇入。<em>“it hands off, it doesn't build”</em></td></tr>
+        <tr><td>代码库健康</td><td><code>improve-codebase-architecture</code></td><td>挑出的候选生成一个想法，带进 <code>grill-with-docs</code></td></tr>
+        <tr><td rowspan="2">词汇底座</td><td><code>domain-modeling</code>：领域语言</td><td>被 <code>grill-with-docs</code> 驱动以保持 <code>GLOSSARY.md</code> 干净</td></tr>
+        <tr><td><code>codebase-design</code>：深模块词汇</td><td><code>tdd</code> 和 <code>improve-codebase-architecture</code> 都说这门语言</td></tr>
+    </tbody>
+</table></div>
+
+<h3>2.3 谁调用谁</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>调用方</th><th>通过 Skill 工具调用的技能</th><th>被动读取的工件</th></tr></thead>
+    <tbody>
+        <tr><td><code>grill-me</code></td><td><code>grilling</code></td><td>无</td></tr>
+        <tr><td><code>grill-with-docs</code></td><td><code>grilling</code> + <code>domain-modeling</code></td><td>无</td></tr>
+        <tr><td><code>triage</code></td><td><code>grilling</code> + <code>domain-modeling</code></td><td><code>docs/agents/*</code>、<code>.out-of-scope/</code>、<code>GLOSSARY.md</code>、ADR</td></tr>
+        <tr><td><code>to-spec</code>、<code>to-tickets</code></td><td>无</td><td><code>GLOSSARY.md</code>、ADR、tracker 配置</td></tr>
+        <tr><td><code>implement</code></td><td><code>tdd</code>、<code>code-review</code></td><td>tracker 上的工单</td></tr>
+        <tr><td><code>implement-spec</code></td><td>实现者子代理调 <code>tdd</code>；自身调 <code>code-review</code></td><td>规格、工单图</td></tr>
+        <tr><td><code>wayfinder</code></td><td><code>grilling</code> + <code>domain-modeling</code>；研究票调 <code>research</code>；原型票调 <code>prototype</code></td><td>map、tracker 配置</td></tr>
+        <tr><td><code>improve-codebase-architecture</code></td><td><code>codebase-design</code>、<code>grilling</code>、<code>domain-modeling</code></td><td><code>GLOSSARY.md</code>、<code>docs/adr/</code></td></tr>
+        <tr><td><code>retro</code></td><td><code>writing-for-agents</code></td><td>会话日志、<code>package.json</code>、CI 配置</td></tr>
+        <tr><td><code>tdd</code></td><td><code>codebase-design</code>（取词汇）</td><td><code>GLOSSARY.md</code>、ADR</td></tr>
+        <tr><td><code>wait-what</code></td><td>无</td><td><code>GLOSSARY.md</code>、<code>GLOSSARY-MAP.md</code></td></tr>
+    </tbody>
+</table></div>
+<p class="small">所有被调用者（<code>grilling</code>、<code>domain-modeling</code>、<code>tdd</code>、<code>code-review</code>、<code>codebase-design</code>、<code>research</code>、<code>prototype</code>、<code>writing-for-agents</code>）都是模型调用技能，符合 1.1 节的不变量。被调用最多的两个是 <code>grilling</code>（6 处）和 <code>domain-modeling</code>（4 处），且总是成对出现。</p>
+
+<h2 id="s5">3. 主流程精读</h2>
+
+<div class="card" id="s5-1">
+    <h3>3.1 grilling：拷问式访谈原语</h3>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/productivity/grilling/SKILL.md，31 行</span></div>
+    <p>整个仓库最核心、复用最广的技能，只有 31 行。<code>grill-me</code>（无状态）和 <code>grill-with-docs</code>（有状态，额外调用 <code>domain-modeling</code>）都是它的一行外壳；<code>triage</code>、<code>wayfinder</code>、<code>improve-codebase-architecture</code> 都在内部运行它。</p>
+    <h4>算法</h4>
+    <ol class="steps">
+        <li>把要澄清的东西映射成<strong>设计树</strong>：每个决策分叉出挂在它下面的决策。</li>
+        <li><strong>前沿</strong>是所有前置条件已定的决策，即现在就能问、不用猜的问题。<strong>一轮问完整个前沿</strong>，每题编号并附上推荐答案，然后等待用户回答。</li>
+        <li>用户的回答重塑这棵树：已定的决策把前沿向外推，解锁依赖它们的问题。重算前沿，进入下一轮。答案依赖本轮未决问题的问题属于更后面的轮次。</li>
+        <li><strong>找事实是代理的事，永远不是用户的。</strong>前沿问题需要环境事实时，派一个<strong>全新上下文窗口</strong>的子代理去查，且不阻塞：只有下游问题等待，其余前沿照常发问。<strong>决策是用户的</strong>：逐个提出并等待。</li>
+        <li>前沿为空时会话结束：<em>“every branch of the design tree visited, nothing left silently assumed.”</em>在用户确认达成共识之前不得动手。</li>
+    </ol>
+    <h4>固定输出格式</h4>
+<pre><code>❓ **Q1** - **&lt;question title&gt;**: &lt;question body, might be multiple paragraphs, including multiple choices&gt;
+
+➡️ &lt;your recommended answer&gt;
+
+---
+
+❓ **Q2** - **&lt;question title&gt;**: ...
+
+➡️ &lt;your recommended answer&gt;</code></pre>
+    <p>关键约束：<em>“Word each question so 'yes' accepts your recommended answer.”</em>（1.3.2 加入，#1193）这让用户可以用最少的输入推进。CHANGELOG 记录 1.2.0 把一问一答改为逐轮之后，<em>“Same 13 questions land in ~3 rounds instead of 13”</em>。</p>
+    <h4>grill-me 与 grill-with-docs</h4>
+    <p>两者正文分别只有一行：</p>
+<pre><code>Call the Skill tool with "grilling".
+
+Call the Skill tool twice, for "grilling" and "domain-modeling".</code></pre>
+    <p>选择规则写在 <code>ask-matt</code>：在有工作目录的地方一律用 <code>grill-with-docs</code>，因为它 <em>“leaves a paper trail, so it is strictly the better one”</em>；<code>grill-me</code> 留给没有仓库承载的场合（打磨一个计划、一段设计、一篇文章）。</p>
+</div>
+
+<div class="card" id="s5-2">
+    <h3>3.2 to-spec：把对话综合成规格</h3>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/to-spec/SKILL.md，76 行</span></div>
+    <p>它的<strong>定义性约束</strong>写在第一句：<em>“Do NOT interview the user; just synthesize what you already know.”</em>访谈已经在 grilling 阶段完成，这里只做综合。</p>
+    <h4>三步流程</h4>
+    <ol class="steps">
+        <li>（若尚未）探索仓库，理解现状。全程使用项目词汇表，尊重相关 ADR。</li>
+        <li><strong>勾出测试接缝</strong>：优先用已有接缝，用尽可能高的接缝，需要新接缝时提议在尽可能高的位置。<em>“The fewer seams across the codebase, the better - the ideal number is one.”</em>与用户确认接缝符合预期。</li>
+        <li>按模板写规格，发布到 issue tracker，直接打 <code>ready-for-agent</code> 标签，不再额外 triage。</li>
+    </ol>
+    <h4>规格模板七节</h4>
+    <div class="table-wrap"><table>
+        <thead><tr><th>节</th><th>内容与约束</th></tr></thead>
+        <tbody>
+            <tr><td>Problem Statement</td><td>用户视角的问题</td></tr>
+            <tr><td>Solution</td><td>用户视角的解决方案</td></tr>
+            <tr><td>User Stories</td><td><em>“A LONG, numbered list”</em>，格式 <code>As an &lt;actor&gt;, I want a &lt;feature&gt;, so that &lt;benefit&gt;</code>，要求“extremely extensive”</td></tr>
+            <tr><td>Implementation Decisions</td><td>要建或改的模块、接口、技术澄清、架构决策、schema 变更、API 契约。<strong>不写文件路径和代码片段</strong>（原型例外）</td></tr>
+            <tr><td>Testing Decisions</td><td>好测试的定义（只测外部行为）、测哪些模块、既有同类测试作为先例</td></tr>
+            <tr><td>Out of Scope</td><td>明确不做的事</td></tr>
+            <tr><td>Further Notes</td><td>补充说明</td></tr>
+        </tbody>
+    </table></div>
+    <p>接缝在 <code>to-spec</code> 阶段就被钉死，之后 <code>tdd</code> 的规则是 <em>“No test is written at an unconfirmed seam.”</em>两个技能由此衔接。</p>
+</div>
+
+<div class="card" id="s5-3">
+    <h3>3.3 to-tickets：拆成曳光弹工单</h3>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/to-tickets/SKILL.md，106 行</span></div>
+    <p>把计划、规格或当前对话拆成一组<strong>工单</strong>：<em>“tracer bullet vertical slices, each declaring the tickets that block it.”</em></p>
+    <h4>五步流程</h4>
+    <ol class="steps">
+        <li><strong>收集上下文</strong>：用对话里已有的；若用户传了引用（规格路径、issue 号或 URL），取回并读完正文和评论。</li>
+        <li><strong>探索代码库</strong>（可选）：用领域词汇写标题和描述，尊重 ADR。寻找<strong>预重构</strong>机会：<em>“Make the change easy, then make the easy change.”</em></li>
+        <li><strong>起草垂直切片</strong>并给每张工单标出<strong>阻塞边</strong>。</li>
+        <li><strong>向用户提问</strong>：以编号列表展示每张工单的标题、Blocked by、What it delivers，问粒度是否合适、阻塞边是否正确、是否要合并或再拆，迭代到用户批准。</li>
+        <li><strong>发布到配置的 tracker</strong>，按依赖顺序（阻塞者在前）。不关闭、不修改父 issue。</li>
+    </ol>
+    <h4>垂直切片四规则</h4>
+    <blockquote>
+        <ul>
+            <li>每片贯穿所有层（schema、API、UI、测试），窄但<strong>完整</strong>：垂直切片，不是某一层的水平切片</li>
+            <li>完成的切片可独立演示或验证</li>
+            <li>每片的大小能装进一个全新上下文窗口</li>
+            <li>预重构先做</li>
+        </ul>
+    </blockquote>
+    <h4>例外：宽重构走 expand–contract</h4>
+    <p><strong>宽重构</strong>是一个机械改动（改列名、改共享符号类型），爆炸半径覆盖整个代码库，没有任何垂直切片能单独变绿。处理方式：</p>
+    <ul>
+        <li><strong>Expand</strong>：在旧形态旁加新形态，什么都不坏。</li>
+        <li><strong>Migrate</strong>：按爆炸半径分批迁移调用点（按包、按目录），每批一张被 expand 阻塞的工单，逐批保持 CI 绿。</li>
+        <li><strong>Contract</strong>：没有调用者后删除旧形态，该工单被所有 migrate 批次阻塞。</li>
+        <li>连批次都无法单独变绿时，让它们共用一条集成分支，全部阻塞一张最终的 integrate-and-verify 工单，<em>“green is promised only there.”</em></li>
+    </ul>
+    <h4>两种发布形态</h4>
+    <div class="table-wrap"><table>
+        <thead><tr><th></th><th>本地文件 tracker</th><th>真实 issue tracker</th></tr></thead>
+        <tbody>
+            <tr><td>位置</td><td><code>.scratch/&lt;feature-slug&gt;/issues/&lt;NN&gt;-&lt;slug&gt;.md</code>，从 01 起按依赖顺序编号</td><td>每张工单一个 issue，按依赖顺序创建</td></tr>
+            <tr><td>阻塞边</td><td>文件内 <code>Blocked by:</code> 行</td><td>原生阻塞关系；没有则写 <code>## Blocked by</code> 节</td></tr>
+            <tr><td>父子关系</td><td>同目录</td><td>若来源是已有 issue，每张工单成为其 sub-issue</td></tr>
+            <tr><td>标签</td><td><code>Status: ready-for-agent</code></td><td><code>ready-for-agent</code></td></tr>
+        </tbody>
+    </table></div>
+    <p>工单模板字段：<code>What to build</code>（用户视角的端到端行为，不是逐层实现清单）、<code>Acceptance criteria</code>（复选框）、<code>Blocked by</code>。待发布的 changeset 还规定 <code>Parent</code> 节要先写父 issue 标题再写引用（<code>Spec title #1</code>），让工单不用点开就知道自己属于谁。</p>
+    <p>之后按<strong>前沿</strong>推进：所有阻塞者都已完成的工单即可领取。纯线性链就是自上而下。</p>
+</div>
+
+<div class="card" id="s5-4">
+    <h3>3.4 implement 与 implement-spec：两种施工方式</h3>
+    <h4>implement（单张工单）</h4>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/implement/SKILL.md，18 行</span></div>
+    <p>全文规则只有五条：传入工单引用则从 tracker 取回并先陈述标题，引用有歧义就问；在预先约定的接缝处尽可能调用 <code>tdd</code>；定期做类型检查和单文件测试，最后跑一次完整测试；完成后调用 <code>code-review</code>；提交到当前分支。<code>ask-matt</code> 要求<strong>每张工单之间 <code>/clear</code></strong>，因为每张工单自包含，上一张的上下文可以丢弃。</p>
+    <h4>implement-spec（整份规格一次跑完）</h4>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/implement-spec/SKILL.md，43 行</span></div>
+    <p>目标是 <em>“the entire spec implemented on a single integration branch”</em>。核心观念：<em>“The tickets are not a list of steps. They are a task graph”</em>，因此总有一个可领取的前沿。三条原则：</p>
+    <ul>
+        <li>每个子代理都从<strong>全新上下文窗口</strong>启动。</li>
+        <li>与子代理的通信要<strong>稀疏</strong>，主要靠上下文指针（规格、工单、研究笔记、之前的提交），不重复指针可达的信息。</li>
+        <li>实现者子代理尽量在后台运行以求最大并发。</li>
+    </ul>
+    <ol class="steps">
+        <li>读规格和工单，理解任务图。</li>
+        <li>（可选）派一个<strong>探索子代理</strong>做所需探索，把笔记存到仓库外、所有后续子代理都能访问的目录，让实现者专注实现。</li>
+        <li>创建集成分支。若 tracker 通过 PR 关闭工作，在第一次合并后开一个草稿 PR。</li>
+        <li>每张工单一个全新的<strong>实现者子代理</strong>，各自在自己的 worktree 和分支上：先确认基于集成分支（不是则重置），调用 <code>tdd</code> 构建，报告完成前把集成分支尖端合并进自己的分支。</li>
+        <li>一个实现者完成后，由<strong>合并子代理</strong>把它的成果合入集成分支。</li>
+        <li>前沿变化时再启动更多实现者。</li>
+        <li>全部工单完成后，在集成分支上调用 <code>code-review</code>，用<strong>一个</strong>全新实现者子代理修掉评审提出的全部问题。</li>
+        <li>把草稿 PR 标记为可评审，或按 tracker 的方式关闭每张工单并报告集成分支。</li>
+        <li>清理所有 worktree。</li>
+    </ol>
+    <p class="small">待发布的 changeset（<code>implementer-fresh-per-ticket.md</code>）把第 4 步和第 7 步明确为“每张工单、以及评审修复，都用全新实现者，不复用先前的实现者”。</p>
+</div>
+
+<div class="card" id="s5-5">
+    <h3>3.5 tdd：红绿循环，不含重构</h3>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/tdd/（SKILL.md 39 行 + tests.md + mocking.md）</span></div>
+    <h4>三条循环规则</h4>
+    <ol>
+        <li><strong>先红后绿。</strong>先写失败测试，再写刚好让它通过的代码。不预期未来的测试，不加投机功能。</li>
+        <li><strong>一次一片。</strong>一个接缝、一个测试、一个最小实现。</li>
+        <li><strong>重构不属于这个循环。</strong><em>“It belongs to the review stage (see the code-review skill), not the red → green implementation cycle.”</em>这是对经典 red-green-refactor 的有意偏离。</li>
+    </ol>
+    <h4>接缝纪律</h4>
+    <p>接缝是观察行为而不用伸手进去的公共边界。<em>“Tests live at seams, never against internals.”</em>动手前先写下受测接缝并与用户确认，每个接缝配一行说明它能抓到什么、漏掉什么。接口形状本身存疑时，调用 <code>codebase-design</code> 取词汇，<em>“it is a reference to consult, not a session to run”</em>。</p>
+    <h4>三个反模式</h4>
+    <div class="table-wrap"><table>
+        <thead><tr><th>反模式</th><th>表现</th><th>识别信号</th></tr></thead>
+        <tbody>
+            <tr><td>实现耦合</td><td>mock 内部协作者、测私有方法、经旁路通道验证（直接查库而不是走接口）</td><td>重构后行为没变测试却坏了</td></tr>
+            <tr><td>同义反复</td><td>期望值用与被测代码相同的方式重算一遍，<em>“passes by construction”</em></td><td>测试永远不会与代码产生分歧</td></tr>
+            <tr><td>水平切片</td><td>先写全部测试再写全部实现，验证的是<em>想象中的</em>行为</td><td>测试对真实变化不敏感</td></tr>
+        </tbody>
+    </table></div>
+    <p>期望值必须来自独立的真相来源：已知正确的字面量、手算过的例子、规格。<code>tests.md</code> 给出的对照：</p>
+<pre><code>// BAD: Expected value is recomputed the way the code computes it
+const expected = items.reduce((sum, i) => sum + i.price, 0);
+expect(calculateTotal(items)).toBe(expected);
+
+// GOOD: Expected value is an independent, known literal
+expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);</code></pre>
+    <p><code>mocking.md</code>：只在<strong>系统边界</strong> mock（外部 API、数据库、时间与随机、文件系统），不 mock 自己的类和模块、内部协作者、任何自己控制的东西。可 mock 性的设计：依赖注入而不是内部创建；<strong>SDK 风格接口优于通用 fetcher</strong>，每个外部操作一个具体函数，这样每个 mock 只返回一种形状，测试设置里没有条件逻辑。</p>
+</div>
+
+<div class="card" id="s5-6">
+    <h3>3.6 code-review 与 pr</h3>
+    <h4>code-review：双轴评审</h4>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/code-review/SKILL.md，90 行</span></div>
+    <p>评审 <code>HEAD</code> 与用户给定的固定点之间的差异，沿两条轴：<strong>Standards</strong>（代码是否符合本仓库<strong>已成文</strong>的编码标准）和 <strong>Spec</strong>（代码是否忠实实现了来源 issue 或规格）。两轴以<strong>并行子代理</strong>运行（各自全新上下文）以免互相污染。分开报告的理由：<em>“A change can pass one axis and fail the other.”</em>标准全对但做错了事，或者做对了事但破坏了约定，分开报告才能防止一轴掩盖另一轴。</p>
+    <ol class="steps">
+        <li><strong>钉住固定点</strong>。一次性记下差异命令 <code>git diff &lt;fixed-point&gt;...HEAD</code>（三点，按 merge-base 比较）和 <code>git log &lt;fixed-point&gt;..HEAD --oneline</code>。先确认固定点可解析、差异非空：<em>“A bad ref or empty diff should fail here, not inside two parallel sub-agents.”</em></li>
+        <li><strong>找规格来源</strong>，按序：提交信息里的 issue 引用；用户传入的路径；<code>docs/</code>、<code>specs/</code>、<code>.scratch/</code> 下与分支名或功能匹配的规格；都没有就问用户，确实没有则 Spec 子代理跳过并报告 “no spec available”。</li>
+        <li><strong>找标准来源</strong>：搜索仓库里所有记录“代码该怎么写”的文件，<code>CODING_STANDARDS.md</code> 或 <code>CONTRIBUTING.md</code> 存在则必在列表上。</li>
+        <li><strong>并行派发两个子代理</strong>，前台运行，汇总它们返回的报告。各限 400 词。Standards 子代理的简报必须把坏味道基线<strong>整段贴进去</strong>，因为子代理没有别的途径拿到它。</li>
+        <li><strong>汇总</strong>：两份报告分别放在 <code>## Standards</code> 和 <code>## Spec</code> 下，<strong>不合并、不重排</strong>，结尾一行总结各轴的发现数和各轴内最严重的问题，<em>“Don't pick a single winner across axes”</em>。</li>
+    </ol>
+    <h4>坏味道基线（12 条，来自 Fowler《重构》第 3 章）</h4>
+    <p>无论仓库是否成文，Standards 轴都带这组基线，受两条规则约束：<strong>仓库覆盖基线</strong>（成文标准认可的做法要压掉对应坏味道），以及<strong>永远是判断题</strong>（以 “possible Feature Envy” 这种标注出现，从不是硬性违规）。工具已强制的项目一律跳过。</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>坏味道</th><th>是什么</th><th>怎么修</th></tr></thead>
+        <tbody>
+            <tr><td>Mysterious Name</td><td>名字不透露函数、变量或类型做什么</td><td>改名；想不出诚实的名字说明设计不清</td></tr>
+            <tr><td>Duplicated Code</td><td>同一逻辑形状出现在多个 hunk 或文件</td><td>抽出共享形状，两处调用</td></tr>
+            <tr><td>Feature Envy</td><td>方法更多地触碰别的对象的数据</td><td>把方法移到它羡慕的数据上</td></tr>
+            <tr><td>Data Clumps</td><td>同样几个字段或参数总是一起旅行</td><td>打包成一个类型</td></tr>
+            <tr><td>Primitive Obsession</td><td>原始类型或字符串代替领域概念</td><td>给概念一个小类型</td></tr>
+            <tr><td>Repeated Switches</td><td>同一类型上重复出现同样的 switch 或 if 级联</td><td>多态，或两处共享一张映射</td></tr>
+            <tr><td>Shotgun Surgery</td><td>一个逻辑改动迫使多个文件零散修改</td><td>把一起变化的东西聚到一个模块</td></tr>
+            <tr><td>Divergent Change</td><td>一个文件因多个不相关的原因被修改</td><td>拆分，让每个模块只因一个原因变化</td></tr>
+            <tr><td>Speculative Generality</td><td>规格不需要的抽象、参数或钩子</td><td>删除，内联回去</td></tr>
+            <tr><td>Message Chains</td><td>冗长的 <code>a.b().c().d()</code></td><td>用首个对象上的一个方法隐藏这段导航</td></tr>
+            <tr><td>Middle Man</td><td>基本只做转发的类或函数</td><td>去掉，直接调用真实目标</td></tr>
+            <tr><td>Refused Bequest</td><td>子类忽略或覆盖大部分继承内容</td><td>放弃继承，改用组合</td></tr>
+        </tbody>
+    </table></div>
+    <h4>pr：PR 正文的格式规范</h4>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/pr/SKILL.md，171 行，署名改编自 Dex Horthy（Humanlayer）的 show-me</span></div>
+<pre><code>## Summary
+
+&lt;diagram, diff-sketch, or tree&gt;
+
+## Evidence
+
+- **Before:** &lt;screenshot/output/failing test run&gt;
+  **After:** &lt;screenshot/output/passing test run&gt;
+
+## Merge Danger
+
+**Door:** &lt;one-way or two-way&gt;
+
+**Blast Radius:** &lt;one-word description&gt;</code></pre>
+    <ul>
+        <li><strong>Summary</strong>：<em>“Pick the smallest view that makes the key point clear.”</em>可选伪代码、调用树、组件树、浅文件树、Mermaid，或与主题匹配的 diff。全部新写时才贴整块代码。</li>
+        <li><strong>Evidence</strong>：截图是 S 级证据，可执行的测试结果是 A 级证据。</li>
+        <li><strong>Merge Danger</strong>：单向门还是双向门（回不去的决策是单向门），以及爆炸半径。</li>
+    </ul>
+</div>
+
+<div class="card" id="s5-7">
+    <h3>3.7 retro：改进环境而不是改进代码</h3>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/retro/SKILL.md，45 行</span></div>
+    <p>回看一次编码会话，提出对代理<strong>环境</strong>的改进。四步：先调用 <code>writing-for-agents</code> 取写作风格；读会话的一手资料（可能要翻本机会话日志）；在七个类别里找候选；按严重程度呈现。<code>ask-matt</code> 要求在它所回顾的那个会话里运行，清上下文之前。</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>类别</th><th>核心规则</th></tr></thead>
+        <tbody>
+            <tr><td>Navigation</td><td>代理找文件费劲时，加导航指针</td></tr>
+            <tr><td>Automated checks</td><td>先读仓库已有的检查命令，已存在却没接上或悄悄坏掉的检查本身就是发现。<strong>没有任何护栏（无 pre-commit 也无 CI 跑 lint/typecheck/test）本身就是一个发现</strong></td></tr>
+            <tr><td>Coding standards</td><td>先分类：<strong>机械性</strong>违规（固定语法模式、被禁 API、导入形状、文件位置规则）一律做确定性检查，<em>“Default to building the check over writing the rule”</em>；只有真正的<strong>判断题</strong>才写进 <code>CODING_STANDARDS.md</code></td></tr>
+            <tr><td>Global AGENTS.md</td><td>AGENTS.md 过大时（仓库级或用户全局），把其中的操纵性指令移到编码标准或自动检查</td></tr>
+            <tr><td>Tool economy</td><td>昂贵或 token 低效的工具调用</td></tr>
+            <tr><td>No-ops</td><td>操纵文件里不改变代理行为的指令</td></tr>
+            <tr><td>Information access</td><td>增加代理的信息获取：开发服务器日志、第三方服务只读权限</td></tr>
+        </tbody>
+    </table></div>
+    <p>一个重要的分工判断：<em>“the review agent should be responsible for imposing coding standards, not the implementation agent.”</em>实现代理承受最大的上下文压力，评审代理只拿到一份 diff，压力最小。关于文件：<code>CLAUDE.md</code> 和 <code>AGENTS.md</code> 应该 <em>“used incredibly sparingly, usually only for navigation pointers”</em>；<code>CODING_STANDARDS.md</code> 在评审时而非实现时读取，超过 1,000 行就要加指向文档目录的导航指针。</p>
+</div>
+
+<h2 id="s6">4. 三个入口流程</h2>
+
+<div class="card" id="s6-1">
+    <h3>4.1 triage：带状态机的 issue 分诊</h3>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/triage/（SKILL.md 113 行 + AGENT-BRIEF.md + OUT-OF-SCOPE.md）</span></div>
+    <p><em>“Move issues on the project issue tracker through a small state machine of triage roles.”</em>若仓库把外部 PR 当作请求面，同样适用：<em>“a PR is an issue with attached code.”</em><code>ask-matt</code> 强调它只用于<strong>不是你创建的</strong> issue（bug 报告、外部功能请求）；<code>to-tickets</code> 产出的工单已经是代理就绪的，不要再 triage。</p>
+    <h4>角色与标签</h4>
+    <p>两个<strong>类别</strong>角色（<code>bug</code>、<code>enhancement</code>）和五个<strong>状态</strong>角色（<code>needs-triage</code>、<code>needs-info</code>、<code>ready-for-agent</code>、<code>ready-for-human</code>、<code>wontfix</code>）。它们是规范名，实际标签字符串由 <code>docs/agents/triage-labels.md</code> 映射。每条 issue 恰好带一个类别角色和一个状态角色。</p>
+    <h4>状态机</h4>
+    <div class="table-wrap"><table>
+        <thead><tr><th>起始</th><th>目标</th><th>条件</th><th>自动化</th></tr></thead>
+        <tbody>
+            <tr><td>无标签</td><td><code>needs-triage</code></td><td>新 issue 进入队列</td><td><code>triage-label.yml</code> 对每个新打开的 issue 自动打标</td></tr>
+            <tr><td><code>needs-triage</code></td><td><code>needs-info</code></td><td>信息不足，有强信号</td><td></td></tr>
+            <tr><td><code>needs-triage</code></td><td><code>ready-for-agent</code></td><td>完整规格化并附 agent 简报</td><td></td></tr>
+            <tr><td><code>needs-triage</code></td><td><code>ready-for-human</code></td><td>需要人工实现</td><td></td></tr>
+            <tr><td><code>needs-triage</code></td><td><code>wontfix</code></td><td>已实现或被拒绝</td><td></td></tr>
+            <tr><td><code>needs-info</code></td><td><code>needs-triage</code></td><td>报告者回复</td><td><code>needs-info.yml</code>：新评论移除 <code>needs-info</code> 并加回 <code>needs-triage</code></td></tr>
+            <tr><td><code>needs-info</code></td><td>关闭（not planned）</td><td>14 天无回复</td><td><code>needs-info.yml</code>，每日 01:30 UTC 运行 <code>actions/stale</code></td></tr>
+            <tr><td>任意</td><td>任意</td><td>维护者可随时覆盖</td><td>异常转移要先标记并询问</td></tr>
+        </tbody>
+    </table></div>
+    <h4>wontfix 的三个分支</h4>
+    <ul>
+        <li><strong>已实现</strong>：指出代码位置，关闭。<strong>不</strong>写入 <code>.out-of-scope/</code>。</li>
+        <li><strong>被拒的 bug</strong>：礼貌解释，关闭，不写入 <code>.out-of-scope/</code>。</li>
+        <li><strong>被拒的 enhancement</strong>：写入 <code>.out-of-scope/</code>，评论里链接，然后关闭。被拒的 PR 同样记录，防止同样的请求带着代码回来。</li>
+    </ul>
+    <h4>单条 issue 的五步</h4>
+    <ol class="steps">
+        <li><strong>收集上下文</strong>：读完整 issue 或 PR（PR 含 diff），解析既有 triage 笔记，用领域词汇表探索代码库。两项检查：<em>冗余</em>（按领域概念而非请求措辞搜索既有实现，<em>“report where you looked”</em>）和<em>先前拒绝</em>（读 <code>.out-of-scope/*.md</code>，按概念相似度匹配：“night theme” 能匹配 <code>dark-mode.md</code>）。</li>
+        <li><strong>建议</strong>类别与状态及理由，等待指示。</li>
+        <li><strong>先验证再拷问</strong>：bug 按报告者步骤复现；PR 则检出并跑相关测试。报告 confirmed、failed 或 insufficient detail。</li>
+        <li><strong>必要时拷问</strong>：调用 Skill 工具两次（<code>grilling</code> 和 <code>domain-modeling</code>），决策落地时同步更新 <code>GLOSSARY.md</code> 和 ADR。</li>
+        <li><strong>应用结果</strong>。</li>
+    </ol>
+    <p>其他硬规则：所有发到 tracker 的评论和 issue 必须以 <code>&gt; *This was generated by AI during triage.*</code> 开头；<code>needs-info</code> 的问题 <em>“must be specific and actionable, not 'please provide more info'”</em>；不要重复问已解决的问题；维护者说“把 #42 移到 ready-for-agent”时直接信任并执行，跳过拷问。</p>
+    <h4>AGENT-BRIEF.md：代理简报是契约</h4>
+    <p><em>“The original body and discussion are context: the agent brief is the contract.”</em>四条原则：</p>
+    <ul>
+        <li><strong>耐久胜于精确</strong>：issue 可能停在 <code>ready-for-agent</code> 数天数周，代码库会变。描述接口、类型、行为契约；<strong>不</strong>引用文件路径、行号；<strong>不</strong>假设现有实现结构不变。</li>
+        <li><strong>描述行为而非过程</strong>：说系统应该<strong>做什么</strong>，代理自己探索并做实现决策。</li>
+        <li><strong>完整的验收标准</strong>：每条可独立验证。</li>
+        <li><strong>明确的范围边界</strong>：说明什么不在范围内，防止镀金。</li>
+    </ul>
+    <p>模板字段：Category、Summary、Current behavior、Desired behavior、Key interfaces、Acceptance criteria、Out of scope。</p>
+    <h4>OUT-OF-SCOPE.md：被拒请求的知识库</h4>
+    <p>每个<strong>概念</strong>一个文件（不是每个 issue 一个），多个相同请求归在同一文件下。用途是制度记忆和去重。理由要<strong>耐久</strong>：<em>“Avoid referencing temporary circumstances ('we're too busy right now'); those aren't real rejections, they're deferrals.”</em>匹配到旧拒绝时向维护者呈现：<em>“We rejected this before because [reason]. Do you still feel the same way?”</em>维护者可以确认（追加到 Prior requests）、重新考虑（删除文件，进入正常 triage）或认为不同（正常 triage）。改变主意时删除文件，<em>“The skill does not need to reopen old issues; they're historical records.”</em></p>
+</div>
+
+<div class="card" id="s6-2">
+    <h3>4.2 diagnosing-bugs：六阶段调试纪律</h3>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/diagnosing-bugs/（SKILL.md 138 行 + scripts/hitl-loop.template.sh）</span></div>
+    <p><em>“A discipline for hard bugs. Skip phases only when explicitly justified.”</em>用在第一眼看不出、间歇性失败、在两个已知良好状态之间悄悄混入的回归上。开场先脱敏：<em>“Redact every secret first”</em>，循环对着环境变量构建，凭证留在环境里。</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>阶段</th><th>内容</th><th>完成判据</th></tr></thead>
+        <tbody>
+            <tr><td><strong>1 建立反馈循环</strong></td><td><em>“This is the skill. Everything else is mechanical.”</em>按大致顺序尝试 10 种构造方式：失败测试、curl/HTTP 脚本、CLI 夹具调用、无头浏览器脚本、重放 trace、一次性 harness、属性或模糊测试、二分 harness、差分循环、人在回路 bash 脚本（最后手段）。然后把循环当产品打磨：更快、信号更锐、更确定</td><td>能说出<strong>一条命令</strong>且至少跑过一次；循环 red-capable（能抓住用户的<strong>确切症状</strong>）、确定性、秒级而非分钟级、代理可无人值守运行。<em>“A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is tight.”</em></td></tr>
+            <tr><td><strong>2 复现并最小化</strong></td><td>看它变红，确认失败模式是<strong>用户描述的</strong>那个（<em>“Wrong bug = wrong fix.”</em>）；一次删一个元素并重跑</td><td><em>“every remaining element is load-bearing”</em></td></tr>
+            <tr><td><strong>3 提出假设</strong></td><td>先给出 <strong>3 到 5 个排序的假设</strong>再测试（防止锚定在第一个看似合理的想法上）。每个假设必须可证伪：<code>If &lt;X&gt; is the cause, then &lt;changing Y&gt; will make the bug disappear / &lt;changing Z&gt; will make it worse.</code>排序表先给用户看，但不阻塞</td><td>说不出预测的假设“是凭感觉”，丢弃或磨尖</td></tr>
+            <tr><td><strong>4 插桩</strong></td><td>每个探针对应一个预测，<strong>一次只变一个变量</strong>。优先调试器和 REPL（<em>“One breakpoint beats ten logs”</em>），其次区分假设的定向日志，永远不要“log everything and grep”。日志必须打标签 <code>[DEBUG-a4f2]</code>。性能回归不走日志：先建立基线测量，再二分</td><td></td></tr>
+            <tr><td><strong>5 修复并写回归测试</strong></td><td>先写回归测试，<strong>但只在存在正确接缝时</strong>。有则：最小复现变成失败测试，看它失败（若靠变异代码制造红灯，要与原始副本 diff 证明变异生效），修复，看它通过，最后用阶段 1 的循环重跑原始未最小化场景</td><td><em>“If no correct seam exists, that itself is the finding.”</em>架构在阻止这个 bug 被锁定</td></tr>
+            <tr><td><strong>6 清理</strong></td><td>声明完成前的必做项</td><td>原始复现不再复现；回归测试通过（或已记录无接缝）；grep 确认探针全部移除；一次性原型已删除；<strong>正确的假设写进提交或 PR 信息</strong>，让下一个调试者学到</td></tr>
+        </tbody>
+    </table></div>
+    <p>最重要的门禁在阶段 1 末尾：<em>“If you catch yourself reading code to build a theory before this command exists, stop: jumping straight to a hypothesis is the exact failure this skill prevents. No red-capable command, no Phase 2.”</em>对非确定性 bug，目标不是干净复现而是<strong>更高的复现率</strong>：<em>“A 50%-flake bug is debuggable; 1% is not.”</em></p>
+    <p><code>scripts/hitl-loop.template.sh</code>（45 行）提供两个函数：<code>step</code> 展示指令并等待回车，<code>capture</code> 读入回答并在末尾以 <code>KEY=VALUE</code> 打印给代理解析。安全考量写在注释里：登录等涉密步骤用 <code>step</code>（代理看不到内容），只把观察结果用 <code>capture</code> 回传。</p>
+</div>
+
+<div class="card" id="s6-3">
+    <h3>4.3 wayfinder：超出单会话的大型工作</h3>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/wayfinder/SKILL.md，128 行</span></div>
+    <p><em>“the most cognitively demanding flow here.”</em>用于从当下到<strong>目的地</strong>的路还看不见的模糊大型工作（绿地项目或超大功能）。<code>grill-with-docs</code> 打磨一个会话能装下的想法，wayfinder 处理装不下的，<em>“so save it for exactly that, never a well-scoped feature.”</em></p>
+    <h4>核心原则</h4>
+    <ul>
+        <li><strong>规划而非执行</strong>：<em>“produce decisions, not deliverables.”</em>想直接动手的冲动通常说明已到地图边缘，该交接了。</li>
+        <li><strong>地图是索引不是存储</strong>：决策只存在于它的工单里，地图只给要点和链接。</li>
+        <li><strong>按名字引用</strong>：<em>“A wall of #42, #43, #44 is illegible.”</em>编号和 URL 包在名字里，不单独出现。</li>
+        <li><strong>标签互斥</strong>：工单只带 <code>wayfinder:&lt;type&gt;</code> 标签，<em>“never a triage label like ready-for-agent: they are decisions, not implementation work.”</em></li>
+        <li><strong>认领即指派</strong>：会话开工前先把工单指派给自己，开放的未指派工单即未认领，并发会话据此跳过。</li>
+        <li><strong>原生阻塞关系</strong>：在 tracker 自己的 UI 里把前沿画出来。工单在其所有阻塞者关闭时解除阻塞；前沿是开放、未阻塞、未认领的子工单。</li>
+        <li><strong>HITL 工单不可代答</strong>：<em>“a grilling agent that answers its own questions has broken this.”</em></li>
+        <li><strong>每个会话最多解决一张工单</strong>，研究票除外。</li>
+    </ul>
+    <h4>地图结构（单个 issue，标签 <code>wayfinder:map</code>）</h4>
+<pre><code>## Destination         到达终点是什么样的，一两行，每个会话先读它
+## Notes               领域、每个会话都该查的技能、本次工作的长期偏好
+## Decisions so far    索引：每张已关闭工单一行要点 + 链接
+## Not yet specified   战争迷雾：在范围内、但还没锐利到能开票
+## Out of scope        目的地之外的工作，关闭，永不毕业</code></pre>
+    <p>开放工单<strong>不</strong>列在地图上，它们是开放的子 issue，靠查询获得。<strong>战争迷雾</strong>原则：地图故意不完整，<em>“don't chart what you can't see”</em>；解决一张工单会清掉它前方的雾，把此刻可规格化的东西毕业成新工单。“现在能否精确陈述问题”是开票的判据，而不是“现在能否回答”。<strong>Out of scope</strong> 由目的地划定：靠范围而不是锐利程度落在这里，永不毕业，目的地重画后作为全新工作回来。</p>
+    <h4>四种工单类型</h4>
+    <div class="table-wrap"><table>
+        <thead><tr><th>类型</th><th>人在回路</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><code>research</code></td><td>否，可并行</td><td>读文档、第三方 API、知识库，找出某个决策在等的事实。由全新上下文的子代理调用 <code>research</code> 解决，成果存 <code>research/&lt;name&gt;</code> 分支，<strong>推送但不提 PR，永不合并</strong></td></tr>
+            <tr><td><code>prototype</code></td><td>是</td><td>调用 <code>prototype</code> 造一个粗糙的具体产物供人反应</td></tr>
+            <tr><td><code>grilling</code></td><td>是</td><td>对话，<strong>默认类型</strong>。调用 Skill 工具两次，<code>grilling</code> 和 <code>domain-modeling</code></td></tr>
+            <tr><td><code>task</code></td><td>视情况</td><td>必须在某个<em>决策</em>之前发生的实际工作，是唯一“做”而不“决定”的类型，靠解锁决策来赢得位置</td></tr>
+        </tbody>
+    </table></div>
+    <h4>两种模式</h4>
+    <ul>
+        <li><strong>绘图</strong>：调用 <code>grilling</code> 和 <code>domain-modeling</code> 定目的地（目的地决定范围，所以最先定）；再次拷问但这次<strong>广度优先</strong>铺开前沿。若没有显现迷雾，说明不需要地图，停下来问用户想怎么办。创建地图，创建此刻能规格化的工单，<strong>第二遍</strong>再连阻塞边（issue 要先有 id 才能互相引用；占位符 <code>#&lt;n&gt;</code> 会自动链接到不相关的 issue）。为研究票并行派发子代理。绘图是一次会话的工作，不手动解决任何工单。</li>
+        <li><strong>推进</strong>：加载地图（低分辨率视图）；选前沿第一张工单并认领；按标签类型解决（<em>“Read the label, not just the body: the body never states the type.”</em>）；发布<strong>解决评论</strong>、关闭工单、在 Decisions-so-far 追加上下文指针；新增浮现的工单，让雾毕业，越界的工单划为 out of scope。预期其他会话并发编辑 tracker。</li>
+    </ul>
+    <p>地图清晰后<strong>交接而不施工</strong>：在 <code>to-spec</code> 汇入主流程，由它把地图里链接的决策坍缩成可施工的计划。直接把地图接进 <code>implement</code> 会丢掉那些链接的细节。</p>
+</div>
+
+<h2 id="s7">5. 词汇与设计底座</h2>
+
+<div class="card">
+    <h3>5.1 domain-modeling：主动维护领域模型</h3>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/domain-modeling/（SKILL.md + ADR-FORMAT.md + GLOSSARY-FORMAT.md）</span></div>
+    <p>这是<strong>主动</strong>的纪律：挑战术语、发明边界场景、在术语确定的当下就把它们写下来。仅仅为了词汇去<em>读</em> <code>GLOSSARY.md</code> 不算这个技能。文件懒创建：没有 <code>GLOSSARY.md</code> 就在第一个术语确定时创建，没有 <code>docs/adr/</code> 就在需要第一份 ADR 时创建。根目录存在 <code>GLOSSARY-MAP.md</code> 即表示多上下文仓库，每个上下文各有一份词汇表和 ADR 目录。</p>
+    <h4>六种会话中纪律</h4>
+    <ol>
+        <li><strong>对照词汇表质疑</strong>：<em>“Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?”</em></li>
+        <li><strong>磨尖模糊语言</strong>：<em>“You're saying 'account': do you mean the Customer or the User?”</em></li>
+        <li><strong>讨论具体场景</strong>：发明探测边界情况的场景，逼用户精确。</li>
+        <li><strong>与代码交叉核对</strong>：<em>“Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?”</em></li>
+        <li><strong>就地更新词汇表</strong>，不要攒批。硬约束：<em>“GLOSSARY.md should be totally devoid of implementation details.”</em>它不是规格、不是草稿本、不是实现决策的仓库。</li>
+        <li><strong>谨慎提议 ADR</strong>：三条<strong>同时</strong>成立才提议：难以逆转、没有上下文会令人意外、是真实权衡的结果。缺一条就跳过。</li>
+    </ol>
+    <h4>ADR-FORMAT.md：极简 ADR</h4>
+<pre><code># {Short title of the decision}
+
+{1-3 sentences: what's the context, what did we decide, and why.}</code></pre>
+    <p><em>“An ADR can be a single paragraph. The value is in recording that a decision was made and why, not in filling out sections.”</em>可选节（Status、Considered Options、Consequences）只在确有价值时使用。七类合格决策：架构形态、上下文间集成模式、带锁定效应的技术选型、边界与范围决定、对显而易见路径的有意偏离、代码里看不见的约束、拒绝理由不明显的被弃方案（<em>“otherwise someone will suggest GraphQL again in six months.”</em>）。</p>
+    <h4>GLOSSARY-FORMAT.md</h4>
+<pre><code>**Invoice**:
+A request for payment for an **Order**, sent to its **Customer** after delivery.
+_Avoid_: Bill, payment request</code></pre>
+    <p>五条规则：<strong>有主见</strong>（同义概念挑最好的，其余列入 <code>_Avoid_</code>）；定义保持在一两句，说它<strong>是什么</strong>而非做什么；定义内部把其他词汇表术语<strong>加粗</strong>；只收本项目特有的术语，通用编程概念不收；自然成簇时用子标题分组。待发布的 changeset（<code>glossary-bold-terms.md</code>）进一步要求加粗的句子要说明两个术语<strong>如何相关</strong>。</p>
+</div>
+
+<div class="card">
+    <h3>5.2 codebase-design：深模块的共享词汇</h3>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/codebase-design/（SKILL.md + DEEPENING.md + DESIGN-IT-TWICE.md）</span></div>
+    <p><em>“Design deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. The aim is leverage for callers, locality for maintainers, and testability for everyone.”</em>它的 description 明写 <em>“or when another skill needs the deep-module vocabulary”</em>，是有意设计的共享参考库之家。</p>
+    <h4>术语及禁用词</h4>
+    <p><em>“Use these terms exactly: don't substitute 'component,' 'service,' 'API,' or 'boundary.' Consistent language is the whole point.”</em></p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>术语</th><th>定义要点</th><th>禁用</th></tr></thead>
+        <tbody>
+            <tr><td>Module</td><td>有接口和实现的任何东西，刻意不区分规模：函数、类、包或跨层切片</td><td>unit、component、service</td></tr>
+            <tr><td>Interface</td><td>调用者正确使用模块必须知道的一切：类型签名，也包括不变量、顺序约束、错误模式、必需配置、性能特征</td><td>API、signature（太窄）</td></tr>
+            <tr><td>Depth</td><td>接口处的杠杆：调用者或测试每学一单位接口能驱动的行为量。深即小接口后有大行为</td><td></td></tr>
+            <tr><td>Seam</td><td>（Michael Feathers）不在此处编辑就能改变行为的地方；模块接口所处的<em>位置</em>。接缝放哪里是独立的设计决策</td><td>boundary（与 DDD 的 bounded context 重载）</td></tr>
+            <tr><td>Adapter</td><td>在接缝处满足接口的具体东西，描述<em>角色</em>而非内容</td><td></td></tr>
+            <tr><td>Leverage</td><td>调用者从深度得到什么：一份实现在 N 个调用点和 M 个测试上回本</td><td></td></tr>
+            <tr><td>Locality</td><td>维护者从深度得到什么：变化、bug、知识、验证集中在一处，<em>“Fix once, fixed everywhere.”</em></td><td></td></tr>
+        </tbody>
+    </table></div>
+    <h4>四条原则</h4>
+    <ul>
+        <li><strong>深度是接口的属性，不是实现的属性。</strong>深模块内部可以由小的、可 mock 的、可替换的部分组成，它们只是不属于接口。模块可以有内部接缝，也可以有接口处的外部接缝。</li>
+        <li><strong>删除测试</strong>：想象删掉这个模块。复杂度消失说明它只是透传；复杂度在 N 个调用者处重现，说明它在挣钱。</li>
+        <li><strong>接口即测试面。</strong>想测到接口<strong>之外</strong>，模块的形状多半不对。</li>
+        <li><strong>一个适配器意味着假设的接缝，两个适配器才是真的。</strong>没有东西在接缝处变化就不要引入接缝。</li>
+    </ul>
+    <p>被明确拒绝的框架：<strong>Ousterhout 的“深度 = 实现行数 / 接口行数”</strong>（会奖励给实现注水，改用 depth-as-leverage）；把 interface 理解为 TypeScript 的 <code>interface</code> 关键字或类的公开方法（太窄）；用 boundary 一词。</p>
+    <h4>DEEPENING.md：依赖四分类</h4>
+    <div class="table-wrap"><table>
+        <thead><tr><th>依赖类别</th><th>处理</th></tr></thead>
+        <tbody>
+            <tr><td>In-process</td><td>纯计算、内存状态、无 I/O。总能加深：合并模块，直接通过新接口测试，无需适配器</td></tr>
+            <tr><td>Local-substitutable</td><td>有本地替身（Postgres 用 PGLite，内存文件系统）。替身存在就可加深，接缝是内部的，外部接口上不设端口</td></tr>
+            <tr><td>Remote but owned</td><td>自己的服务跨网络边界。用 Ports &amp; Adapters：接缝处定义端口，深模块拥有逻辑，传输作为适配器注入，测试用内存适配器，生产用 HTTP/gRPC/队列适配器</td></tr>
+            <tr><td>True external</td><td>不受控的第三方（Stripe、Twilio）。外部依赖作为注入端口，测试提供 mock 适配器</td></tr>
+        </tbody>
+    </table></div>
+    <p>接缝纪律：没有至少两个适配器（通常是生产 + 测试）就不引入端口，单适配器接缝只是间接层；不要因为测试用到内部接缝就把它们暴露到接口上。测试策略是<strong>替换而非叠加</strong>：新接口处的测试存在后，浅模块上的旧单元测试就是废物，删掉。</p>
+    <h4>DESIGN-IT-TWICE.md：并行设计三个以上方案</h4>
+    <ol class="steps">
+        <li><strong>框定问题空间</strong>：给用户看一段说明（约束、依赖及其类别、一段示意性代码草图），<em>“The user reads and thinks while the sub-agents work in parallel.”</em></li>
+        <li><strong>并行派发 3 个以上子代理</strong>，各自全新上下文，每个必须产出<strong>根本不同</strong>的接口，并被赋予不同的设计约束：最小化接口（1 到 3 个入口）、最大化灵活性、为最常见调用者优化、围绕 Ports &amp; Adapters 设计。简报同时包含本技能词汇和项目 <code>GLOSSARY.md</code> 词汇。每个子代理输出接口、用法示例、接缝后隐藏了什么、依赖策略与适配器、权衡。</li>
+        <li><strong>呈现并比较</strong>：按深度、局部性、接缝位置对比，然后给出推荐：<em>“Be opinionated: the user wants a strong read, not a menu.”</em></li>
+    </ol>
+</div>
+
+<h2 id="s8">6. 其余推广技能</h2>
+
+<div class="card">
+    <h3>6.1 improve-codebase-architecture：架构巡检</h3>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/improve-codebase-architecture/（SKILL.md + HTML-REPORT.md）</span></div>
+    <p>README 建议每隔几天跑一次：<em>“It is a survey, not a rescue.”</em>三步：</p>
+    <ol class="steps">
+        <li><strong>探索</strong>。<em>“Scope before you scan: YAGNI.”</em>用户指了方向就用，否则回看一段提交历史找热点。派一个全新上下文的子代理走查代码库，<em>“Don't follow rigid heuristics; explore organically and note where you experience friction”</em>：哪里理解一个概念要在许多小模块间来回跳、哪里模块浅、哪里为了可测性抽出的纯函数之间才藏着 bug（没有局部性）、哪里紧耦合模块跨越接缝泄漏、哪里不可测。对怀疑为浅的模块做删除测试。</li>
+        <li><strong>用 HTML 报告呈现候选</strong>。写到操作系统临时目录（<code>&lt;tmpdir&gt;/architecture-review-&lt;timestamp&gt;.html</code>），<em>“so nothing lands in the repo”</em>。Tailwind 和 Mermaid 走 CDN，每个候选有前后对比图。强度三档：Strong、Worth exploring、Speculative。<strong>此时不提议接口</strong>，写完只问一句：你想探索哪一个？</li>
+        <li><strong>拷问循环</strong>。调用 <code>grilling</code> 走决策树，同时调用 <code>domain-modeling</code> 就地维护领域模型：给加深后的模块起的名字不在词汇表里就加上；用户因站得住脚的理由否决候选时，提议记录 ADR（<em>“so future architecture reviews don't re-suggest it?”</em>）；想探索替代接口就用 <code>codebase-design</code> 的 design-it-twice 模式。</li>
+    </ol>
+    <p><code>HTML-REPORT.md</code> 的写作纪律很能代表作者风格：<em>“No paragraphs of explanation. If the diagram needs a paragraph to be understood, redraw the diagram.”</em><em>“Lean editorial, not corporate-dashboard.”</em>列出必须使用和永不替换的词，并禁止 <em>easier to maintain</em>、<em>cleaner code</em> 这类不在词汇表里、<em>“don't earn their place”</em> 的说法。</p>
+    <p>挑出的候选会<strong>生成一个想法</strong>，带进主流程的 <code>grill-with-docs</code>。<code>codebase-design</code> 是设计台，本技能是找候选的巡检。</p>
+</div>
+
+<div class="card">
+    <h3>6.2 prototype：回答一个设计问题</h3>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/prototype/（SKILL.md + LOGIC.md + UI.md）</span></div>
+    <p><em>“A prototype is throwaway code that answers a question. The question decides the shape.”</em>两个分支产出截然不同的工件，<em>“getting this wrong wastes the whole prototype”</em>：</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th></th><th>逻辑原型（LOGIC.md）</th><th>UI 原型（UI.md）</th></tr></thead>
+        <tbody>
+            <tr><td>回答的问题</td><td>这个逻辑或状态模型感觉对吗</td><td>这应该长什么样</td></tr>
+            <tr><td>形态</td><td>单个自包含 HTML 文件，双击即可打开，可交给非开发者（设计师、PM、领域专家）驱动</td><td>同一路由上的多个根本不同的变体，用 <code>?variant=</code> 切换，底部悬浮切换条</td></tr>
+            <tr><td>结构</td><td>逻辑隔离在一个<strong>可移植的纯模块</strong>里（reducer、状态机、纯函数集或方法面清晰的类），页面壳是一次性的，模块不是</td><td>默认 3 个变体，上限 5 个。变体必须结构不同：布局、信息层级、主要操作方式，<em>“Three slightly-tweaked card grids isn't a UI prototype, it's wallpaper.”</em></td></tr>
+            <tr><td>页面布局</td><td>标题与一行说明、当前状态面板、自由操作按钮、分标签的引导式场景（快乐路径、棘手边界、尝试本不该允许的操作）</td><td>优先在已有页面上做调整（保留数据获取、参数、认证，只换渲染）；新页面是最后手段，<em>“An empty route hides design problems that a populated one would expose.”</em></td></tr>
+        </tbody>
+    </table></div>
+    <p>两分支共有的六条规则：从第一天起就是一次性的且明确标注；一条命令即可运行；默认不持久化；跳过打磨（无测试、无抽象）；<strong>暴露状态</strong>；完成后<strong>捕获</strong>。最后一条是关键：验证过的决策折入真实代码，原型本身作为<strong>一手资料</strong>提交到 <code>prototype/&lt;name&gt;</code> 分支（不在 main 上），并在实现 issue 上留下指针。<em>“Throwaway is a constraint on how the code is written, not a promise to destroy it.”</em>主分支只保留验证过的决策。</p>
+</div>
+
+<div class="card">
+    <h3>6.3 research、handoff、wait-what、to-questionnaire</h3>
+    <div class="table-wrap"><table>
+        <thead><tr><th>技能</th><th>触发</th><th>大小</th><th>要点</th></tr></thead>
+        <tbody>
+            <tr><td><code>research</code></td><td><span class="tag m">model</span></td><td>12 行</td><td>派一个<strong>后台</strong>代理、全新上下文去做阅读工作。只对<strong>一手资料</strong>（官方文档、源码、规范、第一方 API）调查，<em>“Follow every claim back to the source that owns it.”</em>写成一个带引用的 Markdown 文件，存在仓库已放此类笔记的地方，没有约定就选个合理位置并说明</td></tr>
+            <tr><td><code>handoff</code></td><td><span class="tag u">user</span></td><td>940 B</td><td>把当前对话压缩成交接文档，存到操作系统临时目录而<strong>不是工作区</strong>。必含 “suggested skills” 节，点名下一个代理该调用哪些技能。不重复规格、ADR、issue、提交、diff 里已有的内容，只给路径或 URL。脱敏 API key、密码、个人信息</td></tr>
+            <tr><td><code>wait-what</code></td><td><span class="tag u">user</span></td><td>396 B</td><td>正文一句话，让代理用 ASD-STE100 简化技术英语和 <code>GLOSSARY.md</code> 的通用语言重新讲一遍。CHANGELOG 解释了设计：<em>“Concision skills fail by growing”</em>，描述<em>输出</em>的名字（<code>/tldr</code>）会让模型裁词，命名<em>听者的状态</em>才能同时要到两半。它修复一条消息，不预防下一条</td></tr>
+            <tr><td><code>to-questionnaire</code></td><td><span class="tag u">user</span></td><td>2.9 KB</td><td><code>grill-me</code> 的反向。<em>“Grill the send, not the subject.”</em>只访谈用户总是能回答的部分：给谁、需要拿回什么；文档里的问题瞄准收件人所知与用户所需之间的<strong>缺口</strong>。三步各有完成条件，产出当前目录的 <code>to-questionnaire-&lt;slug&gt;.md</code>，最重要的问题排最前（异步可能只有一轮机会），每题一个想法，下方直接给回答桩</td></tr>
+        </tbody>
+    </table></div>
+</div>
+
+<div class="card">
+    <h3>6.4 teach：有状态的多会话教学</h3>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/productivity/teach/（SKILL.md 9.7 KB + 4 个 FORMAT 文件）</span></div>
+    <p>把运行目录当作教学工作区。工作区文件：<code>MISSION.md</code>（学习该主题的<em>理由</em>，所有教学以它为根基）、<code>RESOURCES.md</code>（高信任资源，<em>“Never trust your parametric knowledge.”</em>）、<code>./learning-records/*.md</code>（<em>“loosely equivalent to architectural decision records”</em>，用于计算最近发展区）、<code>./lessons/*.html</code>（教学的基本单位，自包含 HTML）、<code>./reference/*.html</code>（速查表，<em>“Lessons will rarely be revisited later - reference documents will be.”</em>）、<code>./assets/*</code>（跨课复用的组件，<em>“Reuse is the default, not the exception.”</em>）、<code>NOTES.md</code>。</p>
+    <p>学习科学基础：知识、技能、智慧三分。<em>“For acquiring knowledge, difficulty is the enemy. For skill acquisition, difficulty is the tool.”</em>用检索练习、间隔、交错构建合意困难，目标是存储强度而非流畅感的错觉。智慧类问题默认最终<strong>委托给社区</strong>。课程要美（<em>“Think Tufte.”</em>）、要短、落在最近发展区内、推荐一手资料。测验的每个选项必须<strong>词数完全相同</strong>，正确答案的位置要变化。</p>
+    <p class="small"><code>LEARNING-RECORD-FORMAT.md</code> 与 ADR-FORMAT 同构：<em>“A learning record can be a single paragraph.”</em>它不是日志：<em>“Coverage is not learning.”</em></p>
+</div>
+
+<div class="card">
+    <h3>6.5 writing-for-agents：为代理写作的参考</h3>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/productivity/writing-for-agents/（SKILL.md 10.9 KB + SKILL-MECHANICS.md）</span></div>
+    <p>适用于任何代理消费的文档（skill、<code>AGENTS.md</code>、被指针指向的文档）。<em>“The packaging differs; the writing does not.”</em>七个主题：</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>主题</th><th>核心论点</th></tr></thead>
+        <tbody>
+            <tr><td>Context pointers</td><td>指针的<em>措辞</em>决定它何时被触发。必须有的材料配了措辞弱的指针是<em>“a variance bug”</em>：先磨尖措辞，磨不尖才内联。前置领先词；每个分支一个触发词，同义词合并；删掉正文已携带的身份信息</td></tr>
+            <tr><td>两种负载</td><td><strong>上下文负载</strong>：常驻窗口的材料每轮都在花 token 和注意力。<strong>认知负载</strong>：人要记得哪些文档存在、何时取用。<em>“Not a cost to minimise: it is the price of human agency”</em>，在人类判断重要的地方花，不重要的地方省</td></tr>
+            <tr><td>信息层级</td><td>三层阶梯：文件内步骤（首要层）、文件内参考（按需查阅，平级的规则集是正当安排不是坏味道）、披露式参考（推到独立文件，指针触发才加载）。判断标准是分支：<em>“inline what every branch needs, and push behind a pointer what only some branches reach.”</em>渐进披露首要目的不是省 token，而是保护层级</td></tr>
+            <tr><td>步骤与完成判据</td><td>每步以完成判据结尾。判据的<strong>清晰度</strong>是对提前完成的阻力：先把边界磨尖（局部且便宜），只有在边界确实无法再锐利<em>并且</em>观察到赶工时，才通过拆分序列隐藏后续步骤（只有在真实的上下文边界处才有效）。判据的<strong>要求强度</strong>驱动代理的腿力：<em>“Every modified model accounted for”</em> 强制彻底，<em>“produce a change list”</em> 则不会。<strong>最强的判据既可检查又穷尽</strong></td></tr>
+            <tr><td>领先词</td><td>自造词不调动先验，要用定义 token 去买预训练词免费给的东西。<strong>否定</strong>是紧邻的失败模式：<em>“steering by prohibition drags the forbidden behaviour into context and makes it more available”</em>。提示<strong>正向</strong>目标行为；禁令只在无法正向表述的硬护栏处保留，且要配上正向目标</td></tr>
+            <tr><td>修剪</td><td>单一真相来源（重复的代价是维护、token，以及把一个意义的显要性抬到超出其真实等级）。环境也是真相来源，复述它的文档是<strong>缓存</strong>，只缓存查不到的东西：不成文的约定、选择背后的原因、配置不会坦白的坑。相关性：<em>“adding feels safe and removing feels risky”</em> 的默认结局是<strong>沉积</strong>。<strong>无操作指令</strong>逐句检查：模型默认就遵守的指令白付负载，判定靠运行文档而非辩论；不合格就<strong>删整句</strong>而不是删几个词</td></tr>
+        </tbody>
+    </table></div>
+    <p><code>SKILL-MECHANICS.md</code> 是 skill 专属分支，也是全仓调用方式的理论说明：model-invoked 的描述是<strong>被迫常驻</strong>的顶层指针，用永久的上下文负载换可发现性；user-invoked 零上下文负载但花认知负载。两个用户调用技能都需要的共享参考<strong>两边都不能放</strong>（没有描述，谁也触发不了谁），只能推到技能系统之外的普通文件里。用户调用技能多到记不住时，用<strong>路由技能</strong>（即 <code>ask-matt</code>）把认知负载收敛到一个入口。</p>
+</div>
+
+<div class="card">
+    <h3>6.6 setup-matt-pocock-skills 与 wizard</h3>
+    <h4>setup-matt-pocock-skills（所有工程流程的前置）</h4>
+    <div class="head"><span class="tag u">user-invoked</span><span class="path">skills/engineering/setup-matt-pocock-skills/（SKILL.md + 5 个种子模板）</span></div>
+    <p><em>“This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.”</em>为每个仓库配置三件事：<strong>issue tracker</strong>（GitHub 用 <code>gh</code>、GitLab 用 <code>glab</code>、本地 markdown 放 <code>.scratch/</code>、或 Other 记成一段自由文本）、<strong>triage 标签</strong>（五个规范角色到实际标签字符串的映射）、<strong>领域文档布局</strong>（默认单上下文：根目录一份 <code>GLOSSARY.md</code> + <code>docs/adr/</code>；发现 monorepo 信号时才提供多上下文）。</p>
+    <p>写入位置：<code>CLAUDE.md</code> 或 <code>AGENTS.md</code> 中一个 <code>## Agent skills</code> 导航块（三行，各指向一个文件），以及 <code>docs/agents/issue-tracker.md</code>、<code>docs/agents/triage-labels.md</code>（仅安装了 <code>triage</code> 时）、<code>docs/agents/domain.md</code>。硬规则：编辑已存在的那个 steering 文件，<em>“Never create AGENTS.md when CLAUDE.md already exists (or vice versa)”</em>；已有 <code>## Agent skills</code> 块就原地更新，不追加重复，不覆盖用户对周边章节的修改。</p>
+    <p><code>issue-tracker-github.md</code> 里有一条值得注意的安全规则：<em>“File issues only into the user's own repo. Never file into mattpocock/skills (the repo these skills come from) unless the user owns it.”</em>在 fork 里 <code>gh</code> 可能默认指向上游，所以每次会话第一次 <code>gh issue create</code> 之前要用 <code>gh repo view --json nameWithOwner</code> 核对目标。<code>CONTRIBUTING.md</code> 里也专门有一条 <em>“Not your project's issues”</em>，说明这曾是真实发生的问题。</p>
+    <p>tracker 模板还包含 <strong>Wayfinding operations</strong> 一节，为 <code>wayfinder</code> 定义了每种 tracker 上的地图、子工单、阻塞、前沿查询、认领、解决的具体操作。</p>
+    <h4>wizard（仅人能做的步骤）</h4>
+    <div class="head"><span class="tag m">model-invoked</span><span class="path">skills/engineering/wizard/（SKILL.md + template.sh，224 行）</span></div>
+    <p>生成一个交互式 bash 向导，带人走完只有人能做的流程：开通基础设施、设置凭证或 CI secrets、点陌生的第三方控制台、一次性迁移。description 末尾有反向约束：<em>“Don't invoke this for steps the agent can perform itself.”</em></p>
+    <p>分工设计是亮点：<em>“Your job is only to scope the procedure and author its stages.”</em><code>template.sh</code> 中 <code>STAGES</code> 标记之上是不可手改的库（<code>stage</code>、<code>say</code>、<code>step</code>、<code>open_url</code>、<code>ask</code>、<code>ask_secret</code>、<code>write_env</code>、<code>set_secret</code>、<code>set_var</code>、<code>pause</code>、<code>confirm</code>、<code>finish</code>），代理只在标记之下写阶段。安全机制：<code>ask_secret</code> 隐藏输入；新建 <code>.env</code> 用 <code>umask 077</code>；<code>set_secret</code> 让值走 stdin 而非命令行参数；<code>_existing</code> 解码旧值时遇到含反斜杠、<code>$</code> 或双引号的值直接放弃并重新询问；<code>open_url</code> 显式处理 WSL（<code>wslview</code>、<code>explorer.exe</code>）。验证靠静态追踪（<code>bash -n</code>、可选 shellcheck），<em>“Don't run it end-to-end yourself: it opens browsers and blocks on human input.”</em>向导默认是一次性的，用完即删。</p>
+</div>
+
+</main>
+</div>
+<footer>mattpocock/skills 技术报告精简版（原完整版第 3 至 8 章），基于本地仓库 v1.3.2 源码，生成于 2026-11-29。</footer>
+</body>
+</html>
