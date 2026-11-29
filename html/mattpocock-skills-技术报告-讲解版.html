@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mattpocock/skills 讲解版</title>
+<style>
+:root {
+    --bg: #fbfaf8;
+    --paper: #ffffff;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e5e4;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --warm: #b45309;
+    --warm-soft: #fef3c7;
+    --info: #1d4ed8;
+    --info-soft: #eff6ff;
+    --code-bg: #f5f5f4;
+    --user: #6d28d9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ink);
+    background: var(--bg);
+}
+code, pre { font-family: "Cascadia Code", Consolas, Menlo, monospace; }
+code { font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; line-height: 1.6; font-size: 13.5px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+a { color: var(--accent); text-decoration: none; }
+.cover { background: #0f172a; color: #e2e8f0; padding: 60px 24px 48px; }
+.cover-inner { max-width: 920px; margin: 0 auto; }
+.cover h1 { font-size: 32px; margin: 0 0 10px; }
+.cover .sub { font-size: 18px; color: #94a3b8; margin: 0 0 22px; }
+.cover .lead { color: #cbd5e1; font-size: 15px; max-width: 720px; line-height: 1.9; }
+.layout { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 36px; padding: 32px 24px 64px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 13px; line-height: 1.55; }
+nav.toc .t { font-weight: 700; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc li { margin: 3px 0; }
+nav.toc li.sub { padding-left: 14px; font-size: 12px; }
+nav.toc a { color: var(--muted); display: block; padding: 1px 8px; border-left: 2px solid transparent; }
+nav.toc a:hover { color: var(--accent); text-decoration: none; }
+main { min-width: 0; }
+main h2 { font-size: 26px; margin: 60px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+main h2:first-of-type { margin-top: 0; }
+main h3 { font-size: 19px; margin: 36px 0 10px; }
+main p { margin: 12px 0; }
+main ul, main ol { padding-left: 26px; }
+main li { margin: 6px 0; }
+blockquote { margin: 16px 0; padding: 10px 18px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.aside { border-radius: 10px; padding: 14px 18px; margin: 16px 0; border: 1px solid; }
+.aside .h { font-weight: 700; margin-bottom: 6px; }
+.aside.why { background: var(--warm-soft); border-color: #fde68a; }
+.aside.why .h { color: var(--warm); }
+.aside.how { background: var(--info-soft); border-color: #bfdbfe; }
+.aside.how .h { color: var(--info); }
+.aside.tip { background: var(--accent-soft); border-color: #99f6e4; }
+.aside.tip .h { color: var(--accent); }
+.one { font-weight: 700; color: var(--accent); }
+.ana { font-style: italic; color: var(--muted); }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.tag.u { background: #ede9fe; color: var(--user); }
+.tag.m { background: var(--accent-soft); color: var(--accent); }
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--paper); }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f5f5f4; font-weight: 600; }
+tbody tr:nth-child(even) { background: #fcfcfc; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 18px 0; }
+.flow .node { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.flow .node.s { font-weight: 400; font-size: 12px; padding: 4px 10px; color: var(--muted); }
+.flow .arr { color: var(--muted); font-size: 16px; }
+.steps { counter-reset: st; list-style: none; padding-left: 0; }
+.steps > li { position: relative; padding-left: 40px; margin: 10px 0; }
+.steps > li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-align: center; line-height: 26px; }
+.small { font-size: 13px; color: var(--muted); }
+footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 48px; font-size: 13px; color: var(--muted); }
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 12px 16px; }
+    .cover h1 { font-size: 26px; }
+}
+@media print { nav.toc { display: none; } .layout { display: block; } }
+</style>
+</head>
+<body>
+
+<header class="cover">
+    <div class="cover-inner">
+        <h1>mattpocock/skills 讲解版</h1>
+        <p class="sub">把 39 个技能讲成一套能跟着做的方法</p>
+    </div>
+</header>
+
+<div class="layout">
+<nav class="toc" id="toc">
+    <div class="t">目录</div>
+    <ol>
+        <li><a href="#s0">导读：一句话看懂整套体系</a></li>
+        <li><a href="#s1">1. 核心设计模型</a></li>
+        <li class="sub"><a href="#s1-1">1.1 调用轴：谁能碰这个技能</a></li>
+        <li class="sub"><a href="#s1-2">1.2 上下文经济学：内存管理</a></li>
+        <li class="sub"><a href="#s1-3">1.3 依赖表达：怎么叫人帮忙</a></li>
+        <li class="sub"><a href="#s1-4">1.4 领先词与指针</a></li>
+        <li><a href="#s2">2. 技能地图：一张总览</a></li>
+        <li><a href="#s3">3. 主流程：从想法到上线</a></li>
+        <li class="sub"><a href="#s3-1">3.1 grilling：怎么“拷问”</a></li>
+        <li class="sub"><a href="#s3-2">3.2 to-spec：把想法写成规格</a></li>
+        <li class="sub"><a href="#s3-3">3.3 to-tickets：拆成工单</a></li>
+        <li class="sub"><a href="#s3-4">3.4 implement：怎么施工</a></li>
+        <li class="sub"><a href="#s3-5">3.5 tdd：怎么测</a></li>
+        <li class="sub"><a href="#s3-6">3.6 code-review 与 pr：怎么收尾</a></li>
+        <li class="sub"><a href="#s3-7">3.7 retro：怎么复盘</a></li>
+        <li><a href="#s4">4. 三个入口流程</a></li>
+        <li class="sub"><a href="#s4-1">4.1 triage：分诊台</a></li>
+        <li class="sub"><a href="#s4-2">4.2 diagnosing-bugs：查案六步</a></li>
+        <li class="sub"><a href="#s4-3">4.3 wayfinder：探险地图</a></li>
+        <li><a href="#s5">5. 词汇与设计底座</a></li>
+        <li class="sub"><a href="#s5-1">5.1 domain-modeling：维护词典</a></li>
+        <li class="sub"><a href="#s5-2">5.2 codebase-design：设计深模块</a></li>
+        <li><a href="#s6">6. 其余推广技能</a></li>
+        <li class="sub"><a href="#s6-1">6.1 架构巡检</a></li>
+        <li class="sub"><a href="#s6-2">6.2 prototype：原型</a></li>
+        <li class="sub"><a href="#s6-3">6.3 research / handoff / wait-what / to-questionnaire</a></li>
+        <li class="sub"><a href="#s6-4">6.4 teach：教你自己</a></li>
+        <li class="sub"><a href="#s6-5">6.5 writing-for-agents：写给代理看</a></li>
+        <li class="sub"><a href="#s6-6">6.6 setup 与 wizard</a></li>
+        <li><a href="#s7">收尾：这套方法能给你什么</a></li>
+    </ol>
+</nav>
+
+<main>
+
+<h2 id="s0">导读：一句话看懂整套体系</h2>
+
+<p>这套仓库叫 <code>mattpocock/skills</code>，作者 Matt Pocock 是 TypeScript 圈的知名教育者。它的全部“源码”几乎就是 39 个 Markdown 文件：每个文件是一段<strong>给编码代理看的操作说明</strong>。所谓编码代理，就是 Claude Code、Codex 这类能读写代码、能执行命令的 AI 助手。</p>
+
+<p>你可以把它理解成：<strong>一套给“会写代码的 AI 助手”用的标准作业流程（SOP）手册</strong>。人带实习生要讲方法，带 AI 一样要讲方法。这套手册的核心主张就一句话：</p>
+
+<blockquote>把“想到什么写什么”的<strong>氛围编程</strong>（vibe coding），换成有步骤、有检查、有沉淀的<strong>真工程</strong>。</blockquote>
+
+<p>整套体系可以浓缩成一条主线，其余技能都围着它转：</p>
+
+<div class="flow">
+    <span class="node">拷问清楚</span><span class="arr">→</span>
+    <span class="node">写成规格</span><span class="arr">→</span>
+    <span class="node">拆成工单</span><span class="arr">→</span>
+    <span class="node">逐单实现</span><span class="arr">→</span>
+    <span class="node">评审收尾</span><span class="arr">→</span>
+    <span class="node">复盘改进</span>
+</div>
+
+<p>六个动作，每一步都有一个对应的技能，而“怎么写好每一步”的通用法则又抽出来放进了更底层的技能里。读完全文你会得到一个可直接迁移的模式：<strong>先想清楚，再动手，边做边验证，做完记得改环境。</strong></p>
+
+<div class="aside why">
+    <div class="h">它针对的四个真实痛点</div>
+    <div>1) 代理没做你想要的——靠“拷问”对齐意图；2) 代理太啰嗦——靠共享词汇表统一语言；3) 代码跑不通——靠 TDD 和系统化调试造反馈回路；4) 代码越写越乱——靠规格约束和架构巡检。你几乎每天都会碰到这四个问题，只不过以前是自己在扛。</div>
+</div>
+
+<h2 id="s1">1. 核心设计模型</h2>
+
+<p>这是整套体系的地基。前面所有技能的行为，都能用这四条设计模型解释。读懂了它们，后面几十个技能就只是具体应用。</p>
+
+<h3 id="s1-1">1.1 调用轴：谁能碰这个技能</h3>
+<p><span class="one">一句话：</span>作者只用一个问题给技能分类——<strong>只能人触发，还是 AI 也能自己触发。</strong></p>
+<p><span class="ana">类比：</span>把技能想成公司里的工具。有的工具必须领导点头才能用（比如发奖金），有的工具员工自己能随手用（比如查内部文档）。前者是“用户调用”，后者是“模型调用”。</p>
+<div class="table-wrap"><table>
+    <thead><tr><th></th><th>用户调用（user-invoked）</th><th>模型调用（model-invoked）</th></tr></thead>
+    <tbody>
+        <tr><th>谁能触发</th><td>只有你输入名字</td><td>你或 AI 自己</td></tr>
+        <tr><th>为什么</th><td>这类是编排大流程的入口，需要人拍板</td><td>这类是可复用的“手艺”，AI 该自己想起来用</td></tr>
+        <tr><th>代价</th><td>不占 AI 的上下文，但你要记得它存在</td><td>描述常驻 AI 上下文（费 token），但换来 AI 自动发现</td></tr>
+        <tr><th>典型例子</th><td><code>to-spec</code>、<code>implement</code>、<code>triage</code></td><td><code>grilling</code>、<code>tdd</code>、<code>code-review</code></td></tr>
+    </tbody>
+</table></div>
+<p>这条分类有一条<strong>硬规则</strong>，是整个体系的骨架：</p>
+<blockquote>用户调用技能可以调用模型调用技能，但永远不能触达另一个用户调用技能。</blockquote>
+<p>翻译一下：入口类技能可以派活给“手艺类”技能，但入口之间不能互相指挥，否则谁做主就乱了。这也是为什么路由器 <code>ask-matt</code> “只能给你指路，不能替你发车”。</p>
+<div class="aside tip">
+    <div class="h">你现在就能用</div>
+    <div>给自己写的每个提示词（prompt）或技能问一句：AI 该不该自己伸手用这个？编排类留给人、纪律类交给模型，这一刀切下去，提示词维护量立刻小很多。</div>
+</div>
+
+<h3 id="s1-2">1.2 上下文经济学：管理 AI 的“内存”</h3>
+<p><span class="one">一句话：</span>AI 有一个约 15 万 token 的“清醒区间”（smart zone），超过就会变笨，所以<strong>什么时候清上下文、什么时候不清</strong>是一门必修课。</p>
+<p><span class="ana">类比：</span>把 AI 的上下文当成一块白板。板子上写满了它“正在想”的东西。写不下就擦掉一部分，但擦掉的推理过程是<strong>补不回来的</strong>。</p>
+<p>作者把“留在原会话”叫<strong>一手资料</strong>（完整但有噪声），把压缩后的摘要叫<strong>二手资料</strong>（有损但干净）。每当你 <code>/compact</code> 或 <code>/handoff</code>，就是把手里的白板擦掉重写成摘要。核心判断：</p>
+<ul>
+    <li>下一阶段需要<strong>完整推理过程</strong>（比如拷问完马上实现）——别清，继续。</li>
+    <li>上下文里全是<strong>没用的死胡同</strong>——<code>/clear</code> 一把擦干净，最便宜。</li>
+    <li>要<strong>换人、换仓库、交给同事</strong>——<code>/handoff</code> 写成可携带的文件。</li>
+    <li>范围够小能无人值守——丢给<strong>子代理</strong>单独开一块白板。</li>
+    <li>都不算？——<code>/compact</code> 压缩。它是<strong>默认项，但排在最后</strong>，因为它是最后才该选的。</li>
+</ul>
+<div class="aside why">
+    <div class="h">为什么“默认项要排在最后”</div>
+    <div>因为压缩有损。作者的原话是：错删相关上下文是单向的——“你会丢掉‘为什么这么建’的那部分，翻多少遍 diff 都找不回来”。所以先把更便宜、更精准的选项问一遍，问无可问才压缩。</div>
+</div>
+<div class="aside how">
+    <div class="h">实操</div>
+    <div>一条经验：<strong>把“想”和“做”绑在同一个上下文里</strong>（拷问、规格、拆单不要中途清上下文），但<strong>每一张工单的实现都从全新上下文开始</strong>。这样既保住了思考连贯，又让每张工单自包含、不拖泥带水。</div>
+</div>
+
+<h3 id="s1-3">1.3 依赖表达：怎么叫人帮忙</h3>
+<p><span class="one">一句话：</span>技能之间需要配合时，必须<strong>直接点名“调用 Skill 工具”，而不是在正文里含含糊糊提一嘴</strong>。</p>
+<p><span class="ana">类比：</span>你让同事“有空看看那个文档”和直接说“请你现在打开 X 文档”是两回事。前者大概率被忘掉，后者才会被执行。对 AI 也一样：<em>“Naming the tool is what gets it fired”（点名工具才会触发它）</em>。</p>
+<p>所以正确的写法是：</p>
+<pre><code>Call the Skill tool with "grilling"。
+需要两个技能就写两次：
+Call the Skill tool twice, for "grilling" and "domain-modeling"。</code></pre>
+<p>还有两个细节值得记住：依赖分成<strong>硬依赖</strong>和<strong>软依赖</strong>。硬依赖（比如工单、规格技能）少了配置会“直接做错”，所以正文里要明说“先运行 setup”；软依赖（比如调试、TDD）少了词汇表只是“不够锐利”，用一句散文点到即可，别到处复制那句 setup 提示。</p>
+
+<h3 id="s1-4">1.4 领先词与指针：让 AI 用最少的词懂你的意思</h3>
+<p><span class="one">一句话：</span>把一段啰嗦的描述，压缩成 AI 本来就认识的一个<strong>词</strong>，再用“指针”而不是“复制粘贴”去引用更长的材料。</p>
+<p><span class="ana">类比：</span><strong>领先词</strong>像黑话。团队里说“tight”两个字，大家都懂是“又快又稳又准”，不用每次解释一遍。对 AI 也一样，一个它预训练里就有的词，能免费调动一大片先验知识。</p>
+<p>例子：调试技能里，作者把“快、确定、开销低”三个要求，换成一个词 <em>tight</em>；把“一个你相信的循环”换成 <em>red</em>——因为“会不会变红”是可以客观判断的，而“你信不信”不能。</p>
+<div class="table-wrap"><table>
+    <thead><tr><th>技能</th><th>领先词</th><th>背后的意思</th></tr></thead>
+    <tbody>
+        <tr><td><code>grilling</code></td><td>frontier（前沿）</td><td>现在就能问、不用猜答案的那些问题</td></tr>
+        <tr><td><code>diagnosing-bugs</code></td><td>tight / red</td><td>又紧又红的反馈循环</td></tr>
+        <tr><td><code>wayfinder</code></td><td>fog of war（战争迷雾）</td><td>还没看清、还不能拆的部分</td></tr>
+        <tr><td><code>codebase-design</code></td><td>deep / seam</td><td>小接口大行为 / 可替换的边界</td></tr>
+    </tbody>
+</table></div>
+<p>和领先词配套的是<strong>指针</strong>：长材料不复制进正文，只留一句“什么情况下该去读它”。指针的<strong>措辞</strong>决定了 AI 会不会真的去读，所以措辞比它指向的东西更重要。</p>
+<div class="aside tip">
+    <div class="h">一个反直觉的写作规则</div>
+    <div>别用<strong>否定句</strong>去约束 AI。作者指出：<em>“靠禁令去引导，会把被禁的行为拖进上下文，反而让它更容易被想起来”</em>——就像“别想大象”。要提示<strong>正向</strong>的目标行为（“写一行注释”），而不是“别写啰嗦注释”。</div>
+</div>
+
+<h2 id="s2">2. 技能地图：一张总览</h2>
+
+<p>看懂整套体系的第二招，是记住它的<strong>地形</strong>：一条主路、两条岔路汇入、一块“保养区”、一层“词汇底座”、若干独立工具。作者把这张地图写进了一个叫 <code>ask-matt</code> 的路由器技能里——你忘了该用哪个技能，就“问 Matt”。</p>
+
+<h3>2.1 主路：从想法到上线</h3>
+<div class="flow">
+    <span class="node">拷问清楚</span><span class="arr">→</span>
+    <span class="node s">要可运行的答案？</span><span class="arr">→</span>
+    <span class="node s">原型验证</span><span class="arr">→</span>
+    <span class="node">写规格</span><span class="arr">→</span>
+    <span class="node">拆工单</span><span class="arr">→</span>
+    <span class="node">实现</span><span class="arr">→</span>
+    <span class="node">复盘</span>
+</div>
+<p>走法很固定：先在<strong>工作目录里</strong>用 <code>grill-with-docs</code> 把想法拷问清楚（它会顺手把术语记进词汇表）；中间如果遇到“写出来试试才知道”的问题，岔去用 <code>prototype</code> 做个一次性原型，拿到答案再回来；判断这是不是一次会话搞不定的大活——是就走 <code>to-spec</code> 写规格、<code>to-tickets</code> 拆工单，否则直接在当前会话 <code>implement</code>；最后无论哪种，代码都由 <code>tdd</code> 逐片写、由 <code>code-review</code> 双轴审、提 PR 时由 <code>pr</code> 写好正文，收尾跑一次 <code>retro</code>。</p>
+
+<h3>2.2 两条岔路，和一块保养区</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>入口</th><th>触发场景</th><th>汇入主路的地方</th></tr></thead>
+    <tbody>
+        <tr><td><code>triage</code>（分诊）</td><td>bug 和请求堆积如山，而且不是你创建的</td><td>产出“代理就绪”的 issue，交给 <code>implement</code> 领取</td></tr>
+        <tr><td><code>wayfinder</code>（探路）</td><td>活太大、太模糊，一次会话装不下</td><td>把地图里定下的决策交给 <code>to-spec</code> 坍缩成计划</td></tr>
+        <tr><td><code>improve-codebase-architecture</code>（巡检）</td><td>有空就保养，让代码库更好被 AI 操作</td><td>挑出一个候选，作为想法带进 <code>grill-with-docs</code></td></tr>
+    </tbody>
+</table></div>
+
+<h3>2.3 谁调用谁：一张依赖表</h3>
+<p>记住一个规律就够：<strong>所有被调用的技能都是“模型调用”的</strong>，而被调用最多的两个是 <code>grilling</code> 和 <code>domain-modeling</code>，而且总是成对出现。</p>
+<div class="table-wrap"><table>
+    <thead><tr><th>入口技能</th><th>它会叫谁帮忙</th></tr></thead>
+    <tbody>
+        <tr><td><code>grill-with-docs</code></td><td><code>grilling</code>（拷问）+ <code>domain-modeling</code>（记术语）</td></tr>
+        <tr><td><code>implement</code></td><td><code>tdd</code>（写代码）+ <code>code-review</code>（审代码）</td></tr>
+        <tr><td><code>triage</code></td><td><code>grilling</code> + <code>domain-modeling</code></td></tr>
+        <tr><td><code>wayfinder</code></td><td><code>grilling</code> + <code>domain-modeling</code>，研究票再叫 <code>research</code></td></tr>
+        <tr><td><code>improve-codebase-architecture</code></td><td><code>codebase-design</code>（设计词汇）+ <code>grilling</code> + <code>domain-modeling</code></td></tr>
+    </tbody>
+</table></div>
+<p>这张表能帮你立刻判断一个新技能该不该写：如果它只是“编排别人”，就做成用户调用；如果它会被别人反复调用，就做成模型调用。</p>
+
+<h2 id="s3">3. 主流程：从想法到上线</h2>
+
+<div class="card" style="border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin:18px 0;">
+<h3 id="s3-1">3.1 grilling：怎么“拷问”</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>一轮一轮追问，直到你俩对“要做什么”达成一致，才允许动手。</p>
+<p><span class="ana">类比：</span>像法官问询，不是闲聊。把要澄清的东西画成一棵<strong>决策树</strong>：每个决定下面挂着依赖它的子决定。<strong>前沿</strong>就是那些“前提已经定了、现在就能问”的问题。</p>
+<p>它的做法非常具体，而且是你立刻能复制的：</p>
+<ol class="steps">
+    <li><strong>一轮问完整个前沿</strong>：把所有现在就能问的问题一次列出来，每题编号，并附上你自己的推荐答案。</li>
+    <li><strong>等用户回答</strong>。回答会把树往前推，解锁新问题，进入下一轮。</li>
+    <li><strong>事实是 AI 去查，决策是用户来定。</strong>需要环境事实时，派一个全新上下文的子代理去查，但<strong>不阻塞</strong>：只有依赖这个事实的问题才等，其余照问。</li>
+    <li><strong>前沿空了才算完</strong>，而且用户确认“共识达成”之前，一个字都别动手。</li>
+</ol>
+<p>输出格式是固定的，这是它好用的关键：</p>
+<pre><code>❓ Q1 - 标题：问题正文……
+
+➡️ 你的推荐答案
+
+---
+
+❓ Q2 - 标题：……</code></pre>
+<div class="aside why">
+    <div class="h">为什么每题都要给推荐答案</div>
+    <div>作者特意规定：<em>“把问题措辞成，说 yes 就等于接受你的推荐答案。”</em>这样用户只要一路回 “yes”，用最少的输入就能推进；只有不认可时才停下来解释。一次问十几个问题，改成一轮问三四个，效率完全不同。</div>
+</div>
+<p>有两个外壳：<code>grill-me</code>（无状态，没有仓库时用）和 <code>grill-with-docs</code>（有状态，会把结论顺手记进 <code>GLOSSARY.md</code> 和 ADR）。在<strong>有工作目录的地方一律用后者</strong>，因为它“留了纸面痕迹，严格更好”。</p>
+</div>
+
+<div class="card" style="border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin:18px 0;">
+<h3 id="s3-2">3.2 to-spec：把想法写成规格</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>拷问已经结束，这里<strong>只综合、不再追问</strong>，把对话里的共识写成一份规格。</p>
+<p><span class="ana">类比：</span>会议开完了，这是整理会议纪要的人——他不再打断你提新问题，只把已经定下来的东西写清楚。</p>
+<p>它的第一句话就是它的“定义性约束”：<em>“Do NOT interview the user; just synthesize what you already know.”</em>（不要访谈，只做综合。）</p>
+<p>三个动作：探索代码库了解现状；<strong>勾出测试接缝</strong>（后面写测试就测这些边界，理想情况下整条流程只留一个接缝）；按模板写规格并发布到 issue 系统，直接打“代理就绪”标签。</p>
+<p>规格模板七节里，最该记住的一条纪律：<strong>实现决策里不写文件路径和代码片段</strong>，因为它们很快过期。唯一例外是原型产出的、比文字更精确的片段（状态机、schema、类型形状）。</p>
+</div>
+
+<div class="card" style="border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin:18px 0;">
+<h3 id="s3-3">3.3 to-tickets：拆成工单</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>把规格切成一片片<strong>垂直的、能独立演示的</strong>工单，每张都写明“它被谁挡住”。</p>
+<p><span class="ana">类比：</span><strong>曳光弹</strong>（tracer bullet）——不是先把整栋楼的墙全砌好，而是先打穿一条从地基到屋顶的窄通道，能走通了再扩。垂直切片就是“窄但完整的一条路径”。</p>
+<p>每条切片要满足：贯穿所有层（schema、API、UI、测试）；完成后能独立演示；大小装得进一个全新上下文窗口。</p>
+<p>最关键的是给每张工单标出<strong>阻塞边</strong>（blocked by）：哪些工单必须先完成，它才能开工。这样任何时候都存在一个“<strong>前沿</strong>”——所有阻塞者都完成、现在就能领的工单。</p>
+<p>有个特殊例外值得知道：<strong>宽重构</strong>（比如给一个共享符号改名，爆炸半径覆盖全库）没法切成垂直切片。作者让它走 <strong>expand–contract</strong>：先加新形态（什么都不坏），再分批迁移调用点（每批保持 CI 绿），最后删旧形态。这几乎是教科书级的重构拆法。</p>
+<div class="aside how">
+    <div class="h">实操</div>
+    <div>拆完工单先别急着发布，把列表拿给用户确认：粒度合适吗？阻塞边对不对？要不要再拆或合并？迭代到用户点头。工单发布顺序是<strong>阻塞者在前</strong>，本地文件 tracker 就按依赖顺序从 01 编号。</div>
+</div>
+</div>
+
+<div class="card" style="border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin:18px 0;">
+<h3 id="s3-4">3.4 implement：怎么施工</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>照着工单干活，<strong>边写边测，写完就审</strong>，然后提交。</p>
+<p>有两种施工方式，对应两种规模：</p>
+<ul>
+    <li><strong><code>implement</code>：一次一张工单。</strong>整个技能正文只有 18 行，规则就是：先取回工单并说出标题 → 在约定接缝处调 <code>tdd</code> → 定期跑类型检查和单文件测试，最后跑一次全套 → 调 <code>code-review</code> 审一遍 → 提交。<strong>每张工单之间清一次上下文</strong>，因为每张工单自包含。</li>
+    <li><strong><code>implement-spec</code>：一次干完整个规格。</strong>把工单当<strong>任务图</strong>看：总有一个“前沿”可以并行开工。每个工单派一个<strong>全新上下文的实现者子代理</strong>，各自在独立 worktree 上做，做完由合并子代理并入集成分支；前沿一变就再放新子代理；最后在集成分支上跑一次 <code>code-review</code>。</li>
+</ul>
+<div class="aside why">
+    <div class="h">为什么每个子代理都要“全新上下文”</div>
+    <div>因为有些 harness（比如 Codex）默认会<strong>分叉父会话</strong>，分叉会继承父会话的上下文——而子代理本来的目的就是<strong>逃离</strong>那个上下文。所以作者要求显式写明“从全新上下文窗口启动”。</div>
+</div>
+</div>
+
+<div class="card" style="border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin:18px 0;">
+<h3 id="s3-5">3.5 tdd：怎么测</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>先写会失败的测试，再写刚够通过的代码，一次只做一小片。</p>
+<p>三条循环规则里，最出人意料的是第三条：<strong>重构不属于这个循环</strong>。经典的 TDD 是“红-绿-重构”，但作者把重构踢出了红绿循环，交给后面的 <code>code-review</code> 阶段。理由是：红绿循环里先别分心，重构留到有评审视角时统一做。</p>
+<p>更值得学的是它对“<strong>接缝</strong>”的执着：</p>
+<ul>
+    <li>测试只写在<strong>公共接口</strong>处（seam），绝不测内部实现。测试要读起来像规格：“用户能用有效购物车结账”。</li>
+    <li>动手前先<strong>写下并确认要测哪些接缝</strong>，没确认的接缝上一个测试都不写。</li>
+</ul>
+<p>三个反模式是很多人天天在犯的：</p>
+<div class="table-wrap"><table>
+    <thead><tr><th>反模式</th><th>通俗说法</th></tr></thead>
+    <tbody>
+        <tr><td>实现耦合</td><td>测试盯着内部结构，一重构就碎</td></tr>
+        <tr><td>同义反复</td><td>期望值用和代码一样的方式重算一遍，永远测不出错</td></tr>
+        <tr><td>水平切片</td><td>先写一堆测试再写实现，验证的是“想象中的行为”</td></tr>
+    </tbody>
+</table></div>
+<p>一个能立刻用上的判据：<strong>期望值必须来自独立的真相来源</strong>（手算过的字面量、规格、真实例子），而不是把被测代码的算法抄一遍。</p>
+</div>
+
+<div class="card" style="border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin:18px 0;">
+<h3 id="s3-6">3.6 code-review 与 pr：怎么收尾</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>代码评审看<strong>两条轴</strong>——写得规不规范，和做没做对——两条轴分开评、别混在一起。</p>
+<p><span class="ana">类比：</span>一个是“作文写得规范吗”，一个是“作文答没答对题”。写得好但答错题，和答对题但写得一团糟，是两种完全不同的失败，混在一起评就会互相掩盖。</p>
+<p>做法：找好一个“固定点”（上次提交、某个 tag），用 <code>git diff &lt;固定点&gt;...HEAD</code> 取差异，然后<strong>并行派两个子代理</strong>，一个查标准、一个查规格，各限 400 词，回来分两栏报告，<strong>不合并、不重排</strong>。</p>
+<p>标准轴里自带了 12 条“坏味道”基线（来自 Fowler 的《重构》），即便你的仓库没有任何成文规范也会生效。但注意两条铁律：<strong>仓库自己的规范永远优先</strong>；这些坏味道永远是“判断题”（写成“疑似 Feature Envy”），不是硬性违规。</p>
+<p>提 PR 时，<code>pr</code> 技能规定了正文三件套，很清爽：</p>
+<pre><code>## Summary      最小的图/伪代码/树，一眼看懂改了什么
+## Evidence     改前改后的证据（截图是 S 级，可执行的测试结果是 A 级）
+## Merge Danger 单向门还是双向门？爆炸半径多大？</code></pre>
+</div>
+
+<div class="card" style="border:1px solid var(--line);border-radius:10px;padding:4px 20px 14px;margin:18px 0;">
+<h3 id="s3-7">3.7 retro：怎么复盘</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>复盘时改的是<strong>环境</strong>（给 AI 配的护栏、标准、工具），不是改这次写的代码。</p>
+<p><span class="ana">类比：</span>赛车手赛后调的不是赛道，是车。这里调的是“下一辆车”——代理的工作环境。</p>
+<p>作者给了一个特别实用的分类：出错分两种——</p>
+<ul>
+    <li><strong>机械性错误</strong>（比如用错了一个被禁的 API、文件放错了位置）：<strong>别写进文档，做成检查</strong>。加一条 linter 规则、一个 pre-commit 钩子、一个 CI 任务。</li>
+    <li><strong>判断题</strong>（比如“要和周围代码风格一致”这种没法自动化的）：才写进 <code>CODING_STANDARDS.md</code>。</li>
+</ul>
+<p>一句话记住：<em>“默认把错误做成检查，而不是写成规则。”</em>还有一个分工原则很反直觉但很有用：<strong>评审代理负责执行编码标准，而不是实现代理</strong>——因为实现时代理上下文压力最大，评审时代理只看一份 diff、压力最小。</p>
+</div>
+
+<h2 id="s4">4. 三个入口流程</h2>
+
+<p>主路之外，有三种“开场局面”会把你引进来。它们各自解决一个“开工前”的问题。</p>
+
+<h3 id="s4-1">4.1 triage：分诊台</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>把一堆来路不明的 issue 或外部 PR，推进一台<strong>状态机</strong>，直到它们要么“代理能接手”、要么“该人干”、要么“明确不做”。</p>
+<p><span class="ana">类比：</span>医院分诊台。进来的病人先判断病情（bug 还是 enhancement），再分流：信息不足的回去补资料，够清楚且能交给 AI 的去“代理通道”，需要人治的去“人工通道”，没救的直接“关闭”。</p>
+<p>这台状态机只有两个类别 + 五个状态，但每个状态怎么流转都写得明明白白：</p>
+<div class="table-wrap"><table>
+    <thead><tr><th>状态</th><th>含义</th><th>去向</th></tr></thead>
+    <tbody>
+        <tr><td><code>needs-triage</code></td><td>新进来，待评估</td><td>入口，自动打上</td></tr>
+        <tr><td><code>needs-info</code></td><td>信息不够，等报告者补充</td><td>报告者一回复就回到 needs-triage；14 天没回复就自动关闭</td></tr>
+        <tr><td><code>ready-for-agent</code></td><td>规格清晰，附了“代理简报”</td><td>交给 <code>implement</code></td></tr>
+        <tr><td><code>ready-for-human</code></td><td>需要人工实现</td><td>给人干</td></tr>
+        <tr><td><code>wontfix</code></td><td>不做</td><td>关闭，分三种情况记录（见下）</td></tr>
+    </tbody>
+</table></div>
+<p>“wontfix”值得单独讲：如果是<strong>已经实现了</strong>，指一下代码位置就关，不记录；如果是<strong>被拒的 bug</strong>，礼貌解释就关；只有<strong>被拒的新功能请求</strong>，才写进 <code>.out-of-scope/</code> 这个“拒绝档案”，防止下个月又有人来提同样的东西。</p>
+<p>还有一条反套路：分诊时<strong>先验证再拷问</strong>。bug 先按报告者的步骤复现一遍，PR 先跑一下测试，拿到“confirmed / failed / 信息不足”的结论再往下走。这避免了对一个不存在的 bug 长篇大论。</p>
+<div class="aside how">
+    <div class="h">“代理简报”的写法，是你最能带走的东西</div>
+    <div>代理简报是 issue 交给 AI 时贴上去的“合同”。四条原则：<strong>耐久胜于精确</strong>（写接口和类型，别写文件路径和行号，它们会过期）；<strong>描述行为而非过程</strong>（说“系统应该怎样”，AI 自己探索实现）；<strong>验收标准每条可独立验证</strong>；<strong>写明范围边界</strong>防镀金。这套模板你给自己的团队写工单时完全能用。</div>
+</div>
+
+<h3 id="s4-2">4.2 diagnosing-bugs：查案六步</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>不靠“盯代码脑补”，先造一个<strong>能自动变红的反馈循环</strong>，再按部就班缩小、假设、插桩、修复。</p>
+<p><span class="ana">类比：</span>老练的医生先要一个“能复现症状的检查”，而不是盯着病人猜。检查没到位之前，绝不下诊断。</p>
+<p>六阶段里，最核心的是<strong>第一步：建立反馈循环</strong>。作者的原话是——<em>“This is the skill. Everything else is mechanical.”（这一步就是全部本事，其余都是机械动作。）</em>门禁也很硬：</p>
+<blockquote>如果你发现自己在“造出这条命令之前”就去读代码脑补理论，停下来。没有一条“能变红的命令”，就不许进入第二阶段。</blockquote>
+<p>什么叫“能变红”（red-capable）？四个标准，缺一不可：能命中用户的<strong>确切症状</strong>；每次都给出同样的结论；秒级而非分钟级；AI 能无人值守跑。一条 30 秒还时灵时不灵的循环，几乎等于没有。</p>
+<p>后面五步是常规的工程纪律，但有几条金句值得背下来：</p>
+<ul>
+    <li>复现后要<strong>最小化</strong>：一次删一个元素，删到“每个剩下的元素都在承重”为止。</li>
+    <li>假设先想 <strong>3 到 5 个、排好序</strong>，并且每个都能证伪，再动手测。</li>
+    <li>插桩<strong>一次只变一个变量</strong>，日志必须打标签（<code>[DEBUG-a4f2]</code>），清场时一次 grep 就干净。</li>
+    <li>回归测试<strong>先写、但在有正确接缝时才写</strong>；如果压根没有能锁定这个 bug 的接缝，那“没有接缝”本身就是发现——架构在阻止它被锁定。</li>
+    <li>把<strong>正确的假设写进提交信息</strong>，让下一个调试者学到。</li>
+</ul>
+
+<h3 id="s4-3">4.3 wayfinder：探险地图</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>面对大到一次会话装不下、又模糊到看不清路的活，先别急着干，<strong>把“要走的路”画成一张决策地图</strong>，一张一张地解开迷雾。</p>
+<p><span class="ana">类比：</span>探险家进迷雾森林，不靠硬闯，而是边走边画图：已经探明的地方画实线，看不清的地方标“战争迷雾”，目的地就是走出森林。</p>
+<p>它和 <code>grill-with-docs</code> 的分工要分清：后者打磨一个会话能装下的想法，wayfinder 处理装不下的，<em>“所以只留给真正的大活，永远别用在一个边界清晰的小功能上”</em>。</p>
+<p>几个设计原则，是这套体系里最精彩的：</p>
+<ul>
+    <li><strong>地图是索引，不是仓库。</strong>每个决策只存在它自己的工单里，地图上只放“一句话要点 + 链接”。</li>
+    <li><strong>工单是“决策”而不是“交付物”。</strong>默认产出的是“做决定”，不是“干活”。当你手痒想直接开干，多半说明已经走到地图边缘、该交接了。</li>
+    <li><strong>四种工单类型</strong>：<code>research</code>（查资料，可无人值守并行）、<code>prototype</code>（做个粗糙东西给人看）、<code>grilling</code>（对话拷问，默认类型）、<code>task</code>（决策之前必须做的杂活）。</li>
+    <li><strong>认领即指派</strong>：开工前先把工单指派给自己，并发会话看到“已指派”就跳过，避免撞车。</li>
+    <li><strong>每会话最多解一张工单</strong>，除了研究票。</li>
+</ul>
+<p>当地图终于清晰了，wayfinder<strong>只交接、不施工</strong>：把地图交给 <code>to-spec</code>，由它把链接的决策坍缩成可施工的计划。</p>
+
+<h2 id="s5">5. 词汇与设计底座</h2>
+
+<p>这两个技能不直接干活，它们是“底座”，别的技能都站在它们身上。一个管<strong>语言</strong>，一个管<strong>结构</strong>。</p>
+
+<h3 id="s5-1">5.1 domain-modeling：维护词典</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>当术语开始模糊，就把<strong>领域语言</strong>当场澄清并写进一份 <code>GLOSSARY.md</code>，把难以逆转的决定写进 ADR。</p>
+<p><span class="ana">类比：</span>给项目维护一本“官方词典”。同一个词说好是什么意思，就一辈子这么用；“账户”到底是客户还是用户，当场钉死，别让 AI 和同事各猜各的。</p>
+<p>它是“主动”的纪律——仅仅去<em>读</em>词汇表不算调用它，只有当你正在<strong>改</strong>这个语言模型时才算。六种动作里，最形象的是这几句标准追问：</p>
+<pre><code>“你的词汇表把 cancellation 定义成 X，但你似乎指的是 Y。到底是哪个？”
+“你说 'account'，是指 Customer 还是 User？这俩不是一回事。”
+“代码里会取消整个 Order，但你刚说可以部分取消。哪个才对？”</code></pre>
+<p>关于 <strong>ADR</strong>（架构决策记录），作者的克制值得学：只有<strong>三条同时成立</strong>才写——难以逆转、没有上下文会让人费解、是真实权衡的结果。缺一条就跳过。ADR 格式也极简，可以只是一段话，重在记下“决定了什么、为什么”，而不是填表格。</p>
+<p>关于 <strong>词汇表</strong>，一条硬规矩：<em>“GLOSSARY.md 必须完全不含实现细节”</em>。它是词典，不是规格、不是草稿本。</p>
+
+<h3 id="s5-2">5.2 codebase-design：设计深模块</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>把模块设计成“<strong>小接口、大行为</strong>”，放在干净的接缝上，让调用者省心、维护者好改、测试好写。</p>
+<p><span class="ana">类比：</span>一个好的开关面板——外面只有几个按键（小接口），墙里藏着复杂的电路（大行为）。你按一下就亮灯，不用懂电路。</p>
+<p>它先定义了一套必须精确使用的词汇（并且明确禁用了几个词）：</p>
+<div class="table-wrap"><table>
+    <thead><tr><th>术语</th><th>通俗解释</th><th>禁用词</th></tr></thead>
+    <tbody>
+        <tr><td>Module</td><td>有接口和实现的任何东西，函数、类、包都算</td><td>component、service</td></tr>
+        <tr><td>Interface</td><td>调用者必须知道的一切，不只是类型签名</td><td>API、signature</td></tr>
+        <tr><td>Depth</td><td>每学一单位接口能驱动的行为量，深=小接口大行为</td><td></td></tr>
+        <tr><td>Seam</td><td>不改这块代码就能改变行为的地方</td><td>boundary</td></tr>
+        <tr><td>Leverage</td><td>调用者得到的“杠杆”：一份实现，N 处受益</td><td></td></tr>
+        <tr><td>Locality</td><td>维护者得到的“集中”：改一处，处处生效</td><td></td></tr>
+    </tbody>
+</table></div>
+<p>四条原则里，有一条判断力极强的“<strong>删除测试</strong>”：想象删掉这个模块——如果复杂度消失了，说明它只是个透传的摆设；如果复杂度在 N 个调用者那里重现，说明它真的在挣钱。</p>
+<p>还有一句口诀：<em>“一个适配器意味着假设的接缝，两个适配器才是真的接缝。”</em>没有东西真的会变，就别急着抽象。</p>
+<p>它附带的“Design It Twice”流程也很实用：设计接口时，<strong>并行派 3 个以上子代理，每个带着不同的设计约束</strong>（一个求最小接口、一个求最大灵活、一个为最常见调用者优化），各自产出一个“根本不同”的方案，再摆在一起比。因为<em>“你的第一个想法大概率不是最好的”</em>。</p>
+
+<h2 id="s6">6. 其余推广技能</h2>
+
+<p>主流程之外的独立工具，各有各的用武之地。按“什么时候会用到”来记就行。</p>
+
+<h3 id="s6-1">6.1 improve-codebase-architecture：架构巡检</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>定期给代码库“体检”，找出哪些浅模块值得“加深”，生成一份可视化报告，再拷问你想改的那个。</p>
+<p><span class="ana">类比：</span>它不是大扫除，是<strong>体检加会诊</strong>。作者的原话是“它是巡检，不是抢救”。</p>
+<p>三步：先<strong>按 YAGNI 圈定范围</strong>——重点看最近频繁改动的地方（热点），而不是全库无差别扫描；派一个全新上下文的子代理走查，专找“理解一个概念要在好多小模块间来回跳”“接口几乎和实现一样复杂”这类摩擦；把候选写成一份 HTML 报告，每个候选配一张<strong>前后对比图</strong>，强度分三档（Strong / Worth exploring / Speculative）。</p>
+<p>最值得注意的纪律：<strong>报告阶段绝不动手提议接口</strong>，只问一句“你想探索哪个”。挑中了才进入 <code>grilling</code> 拷问，同时顺手把新命名的模块写进词汇表、把站得住脚的否决理由写成 ADR。</p>
+
+<h3 id="s6-2">6.2 prototype：原型</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>遇到“写出来试试才知道”的问题，做个<strong>一次性原型</strong>来回答它，答完就把答案折进真实代码。</p>
+<p><span class="ana">类比：</span>草稿纸。不是为了交付，是为了回答“这个状态模型顺不顺”或“这个界面长什么样”。</p>
+<p>它分两支，先判断问题属于哪种再动手（<em>“判断错了，整个原型白做”</em>）：</p>
+<ul>
+    <li><strong>逻辑问题</strong>：一个自包含 HTML 文件，把状态逻辑隔离成一个<strong>可移植的纯模块</strong>，配上按钮让你（甚至非开发者）点着试。</li>
+    <li><strong>界面问题</strong>：同一路由上做 <strong>3 个（最多 5 个）结构根本不同</strong>的变体，用 <code>?variant=</code> 切换。“三个只是换了颜色的卡片网格不是原型，是壁纸。”</li>
+</ul>
+<p>最有价值的一点是它的<strong>收尾方式</strong>：验证过的决策折进真实代码；原型本身作为“一手资料”提交到一个 <code>prototype/&lt;name&gt;</code> 分支（<strong>不在 main 上</strong>），并在 issue 上留个指针。<em>“一次性，是对代码怎么写的要求，不是承诺要销毁它。”</em></p>
+
+<h3 id="s6-3">6.3 research / handoff / wait-what / to-questionnaire</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>技能</th><th>触发</th><th>一句话</th></tr></thead>
+    <tbody>
+        <tr><td><code>research</code></td><td><span class="tag m">模型</span></td><td>把“查资料”这种阅读活，交给一个后台子代理去干，你继续干别的。要求只信<strong>一手资料</strong>，每个结论都追到出处</td></tr>
+        <tr><td><code>handoff</code></td><td><span class="tag u">用户</span></td><td>把当前对话压缩成一份交接文档，存到系统临时目录。必须写明“下一个代理该调用哪些技能”，不重复已有的产物，只给路径</td></tr>
+        <tr><td><code>wait-what</code></td><td><span class="tag u">用户</span></td><td>“刚才那句没听懂”——让 AI 用简化英语和项目词汇表重讲一遍。它短到只有一句话，因为“精简类技能失败的方式就是越长越啰嗦”</td></tr>
+        <tr><td><code>to-questionnaire</code></td><td><span class="tag u">用户</span></td><td>卡你的答案在别人脑子里时，把问题写成问卷发给那个人。要点：<em>“拷问‘发出去这件事’，而不是拷问主题”</em>——你总能回答发给谁、要拿回什么</td></tr>
+    </tbody>
+</table></div>
+
+<h3 id="s6-4">6.4 teach：教你自己</h3>
+<p><span class="tag u">用户调用</span>　<span class="one">一句话：</span>让 AI 用当前目录当教室，跨多个会话教你一个新概念。</p>
+<p><span class="ana">类比：</span>一个有板书、有讲义、有随堂测验的家教，而不是一次性的问答。</p>
+<p>它把学习科学用得很扎实：知识、技能、智慧三分；<em>“学知识，难度是敌人；练技能，难度才是工具。”</em>课程要短、要落在你的“最近发展区”，并推荐一手资料；测验的每个选项要<strong>词数完全相同</strong>、正确答案位置要打乱。</p>
+
+<h3 id="s6-5">6.5 writing-for-agents：写给代理看</h3>
+<p><span class="tag m">模型调用</span>　<span class="one">一句话：</span>写技能、写 <code>AGENTS.md</code>、写任何给 AI 看的文档时，照着这七个原则写。</p>
+<p>这是整套体系里“元”级别的技能——它教你怎么写技能本身。七个原则里，三个最值钱：</p>
+<ul>
+    <li><strong>三层信息阶梯</strong>：正文里放步骤；规则放进文件内参考；只有某些分支才用到的长材料，推到独立文件、用指针按需加载。判断标准是分支——<em>“每个分支都要用的就内联，只有部分分支才到的就放到指针后面。”</em></li>
+    <li><strong>每步都有完成判据</strong>：判据要“可检查、又穷尽”。模糊的边界会诱发 AI“提前收工”。</li>
+    <li><strong>环境也是真相来源</strong>：<code>package.json</code> 的脚本、配置文件、<code>--help</code> 输出都已经在说真相了，文档再抄一遍就是“缓存”，只缓存 AI 查不到的东西——不成文的约定、选择背后的原因。</li>
+</ul>
+
+<h3 id="s6-6">6.6 setup 与 wizard</h3>
+<p><strong>setup-matt-pocock-skills</strong>（<span class="tag u">用户调用</span>）是每个仓库跑一次的前置：配置 issue 系统、triage 标签、领域文档位置，往 <code>CLAUDE.md</code> 或 <code>AGENTS.md</code> 写一个三行的导航块。它强调“<em>这是提示驱动的技能，不是脚本</em>”——先探索、展示、和你确认，再落笔。</p>
+<p><strong>wizard</strong>（<span class="tag m">模型调用</span>）解决“只有人能做的步骤”：开通基础设施、设凭证、点陌生控制台。它生成一个交互式 bash 向导，把“打开哪个网址、点什么、复制什么”一步步带出来，写进 <code>.env</code> 和 GitHub secrets。设计亮点是：<strong>向导库是锁死的、不可手改的</strong>，AI 只负责“圈定流程 + 写各阶段”，这样一致性有了保障。安全上它做得很细：秘密输入不回显、新建 <code>.env</code> 用 <code>umask 077</code>、把值走管道传给 <code>gh secret set</code> 而不是放进命令行参数。</p>
+
+<h2 id="s7">收尾：这套方法能给你什么</h2>
+
+<p>读到这里，你会发现这 39 个技能讲的是同一件事，只是从不同入口切入：</p>
+
+<blockquote><strong>把“模糊的意图”用拷问逼成“明确的规格”，再切成“可独立验证的小步”，每一步都用“反馈回路”证明它对了，做完把教训沉淀回“环境”，让下一次更顺。</strong></blockquote>
+
+<p>这不是什么高深的新技术，而是把老派工程师几十年积累的纪律——TDD、重构、领域建模、架构决策记录、复盘——一条条翻译成 AI 能严格执行的<strong>操作手册</strong>。它真正值钱的地方，不在于 39 个技能本身，而在于几个可以迁移到任何 AI 工作流的习惯：</p>
+<ol>
+    <li><strong>先问清楚再动手</strong>：用“前沿 + 推荐答案”的方式拷问，比开放式对话高效得多。</li>
+    <li><strong>把工作切成上下文大小</strong>：每张工单自包含，每次实现从干净上下文开始。</li>
+    <li><strong>用反馈回路代替脑补</strong>：没有一条“能变红的命令”，就不许下诊断。</li>
+    <li><strong>机械错误做成检查，判断题才写成文档</strong>。</li>
+    <li><strong>把“为什么”写下来</strong>：词汇表、ADR、拒绝档案、提交信息，都是给下一个人（或下一个 AI）省时间的。</li>
+</ol>
+<p>最后提醒一句：这套技能是为 Claude Code 和 Codex 这类 harness 设计的，很多概念（<code>/clear</code>、<code>/compact</code>、插件、调用轴）都绑定了特定环境。但<strong>方法本身是 harness 无关的</strong>——把它当方法论读，比当“开箱即用的工具包”读，收获大得多。</p>
+
+</main>
+</div>
+<footer>mattpocock/skills 讲解版，基于本地仓库 v1.3.2 源码，生成于 2026-11-29。</footer>
+</body>
+</html>
